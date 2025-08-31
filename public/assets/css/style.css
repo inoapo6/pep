@@ -1,0 +1,444 @@
+@import "fonts.css";
+body {
+    background-color: #fafafa;
+    font-family: 'Proxima Nova', sans-serif;
+}
+h2,
+h1,
+div,
+p,
+a{
+    font-family: 'Proxima Nova', sans-serif;
+}
+.home-box {
+    margin-top: 66px;
+    margin-bottom: 30px;
+}
+.home-box .card{
+    border:1px solid rgba(26, 26, 26, 0.1);
+    box-shadow: 0 1px 8px 0 rgb(0 0 0 / 8%);
+}
+.home-box .card .main a{
+    text-decoration: none;
+    -webkit-transition: ease-in-out .3s;
+    -moz-transition: ease-in-out .3s;
+    -ms-transition: ease-in-out .3s;
+    -o-transition: ease-in-out .3s;
+    transition: ease-in-out .3s;
+}
+.home-box .card .main a:hover .event-row{
+    background: #1a1a1a1a;
+}
+.home-box .card .main{
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 860px;
+}
+.home-box .headline{
+    max-width: 320px;
+    margin: 0 auto;
+
+}
+.home-box .profile-name {
+    color: rgba(26, 26, 26, 0.61);
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 24px;
+    margin-bottom:20px;
+    -webkit-font-smoothing: antialiased;
+    margin-top: 15px;
+}
+.home-box .description {
+    font-size: 14px;
+    color: rgba(26, 26, 26, 0.61);
+    text-align: center;
+    padding: 0 20px;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    margin-bottom: 30px;
+}
+.home-box .event-row {
+    border-top: 1px solid #ddd;
+    min-height: 180px;
+    padding: 20px;
+}
+.home-box .event-row:not(:last-child) {
+    border-bottom: 1px solid #ddd;
+}
+.home-box .event-label {
+    font-weight: 700;
+    color: black;
+    font-size: 1rem;
+}
+.home-box .event-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 1rem;
+    flex-shrink: 0;
+    border: 2px solid #fff;
+}
+.home-box .arrow-icon {
+    font-size: 1.25rem;
+    color: black;
+}
+.home-box .cookie-settings {
+    font-size: 0.85rem;
+    color: #0045a1;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+    margin-left: 20px;
+}
+/* Circles colors */
+.home-box .circle-pink { background-color: #ff6f87; }
+.home-box .circle-green { background-color: #14e58c; }
+.home-box .circle-cyan { background-color: #0fe7ff; }
+.home-box .circle-purple { background-color: #7358ff; }
+
+
+.calender-main {
+    background: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 15px rgb(0 0 0 / 0.1);
+    overflow: hidden;
+    display: flex;
+    flex: 1 1 auto;
+    max-width: 800px;
+    min-height: 550px;
+    transition: all 0.22s ease-out;
+    margin-top: 80px;
+}
+
+.calender-main.is-date{
+    min-width: 900px;
+    max-width: 1060px;
+}
+.calender-main .left-panel {
+    border-right: 1px solid #1a1a1a1a;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 50%;
+    min-width: 300px;
+}
+.time-panel{
+    display: none;
+}
+.is-date  .time-panel{
+    display: block;
+    flex: 1;
+}
+.is-date .left-panel {
+    width: 35%;
+}
+.calender-main  .right-panel {
+    padding: 30px;
+    width: 50%;
+}
+.is-date .right-panel{
+    width: 70%;
+    justify-content: space-between;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+}
+.is-date .calender-panel{
+    width: 60%;
+}
+.calender-main h2{
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #0a2540;
+}
+
+/* Back button circle style */
+.calender-main .back-btn {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 1px solid #dee2e6;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #0d6efd;
+    transition: background-color 0.2s;
+}
+
+.calender-main  .back-btn:hover {
+    background-color: #e7f1ff;
+}
+
+/* Left panel typography */
+.calender-main  .left-panel .small-muted {
+    font-weight: bold;
+    font-size: 16px;
+    color: #1a1a1a9c;
+    margin-bottom: 0.125rem;
+    -webkit-font-smoothing: antialiased;
+}
+
+.calender-main .left-panel h1 {
+    color: #0a2540;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    font-size: 28px;
+    line-height: 32px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.calender-main  .info-row {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 1rem;
+    color: #6c757d;
+    font-weight: 400;
+}
+
+.calender-main  .info-row svg {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+.calender-main  .info-row span{
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Left panel details text bold and muted combination */
+.calender-main  .details-text {
+    color: #6c757d;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Right panel Header */
+.calender-main  .right-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: #0b1a3b;
+}
+
+/* Calendar Header with arrows */
+.calender-main  .calendar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    text-align: center;
+}
+
+.calender-main .calendar-nav button {
+    background-color: #e8f0fe;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0d6efd;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+.calender-main .calendar-nav  #monthYear{
+    font-weight: normal;
+    font-size: 16px;
+    min-width: 130px;
+}
+.calender-main  .calendar-nav button:hover {
+    background-color: #c7dbfe;
+}
+
+/* Weekday Labels */
+.calender-main  .weekday-labels {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #122240;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    user-select: none;
+    place-items: center;
+}
+
+/* Dates grid */
+.calender-main .dates-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px 0;
+    margin-bottom: 1rem;
+    user-select: none;
+}
+
+/* Each date circle */
+.calender-main  .date-item {
+    width: 40px;
+    height: 40px;
+    line-height: 38px;
+    border-radius: 50%;
+    text-align: center;
+    cursor: pointer;
+    color: #6c757d;
+    font-weight: 400;
+    font-size: 16px;
+    user-select: none;
+    border: 1px solid transparent;
+    transition:
+            background-color 0.3s ease,
+            color 0.3s ease,
+            box-shadow 0.3s ease;
+    position: relative;
+}
+.calender-main .date-item.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+/* Soft blue circle on hover */
+.calender-main .date-item:hover:not(.active) {
+    background-color: rgba(13, 110, 253, 0.15);
+    color: #0d6efd;
+}
+
+/* Selected date */
+.calender-main  .date-item.active {
+    background-color: #0d6efd;
+    color: #fff;
+    font-weight: 600;
+}
+.time-panel{
+    display: none;
+}
+/* Dot below date for events (small circle) */
+.calender-main  .date-item .event-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: #0d6efd;
+    border-radius: 50%;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Time zone selector */
+.calender-main  .timezone {
+    font-size: 0.85rem;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.calender-main  .timezone svg {
+    font-size: 1.2rem;
+    color: #343a40;
+}
+
+/* Time slots container */
+.calender-main  .time-slots-container {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    overflow-y: auto;
+    height: 480px;
+    padding-right: 10px;
+}
+
+/* Each time slot card */
+.calender-main .time-slot {
+    border: 1px solid #0069ff;
+    border-radius: 0.5rem;
+    background: #fff;
+    font-weight: 600;
+    color: #0d6efd;
+    height: 52px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+    transition-property: width, transform;
+    width: 100%;
+}
+.next__button {
+    display: flex;
+    gap: 10px;
+}
+.next__button .time-slot, .next__button > div {
+    width: 50%;
+    text-align: center;
+}
+.next__button > div {
+    width: 50%;
+}
+.next__button button.time-slot{
+    background-color: #0009;
+    border: none;
+    color: #fff;
+}
+.calender-main .time-slot:hover {
+    border-width: 2px ;
+}
+/* Selected time slot */
+.calender-main .time-slot.selected {
+    background-color: #212529; /* dark grey/black */
+    color: #fff;
+    border-color: #212529;
+}
+
+/* Container for selected slot + Next button inline */
+.calender-main  .selected-time-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Next button */
+.calender-main .btn-next {
+    min-width: 100px;
+    height: 52px;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    background-color: #0d6efd;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 0.625rem 1.2rem;
+    white-space: nowrap;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.calender-main .btn-next:hover,
+.calender-main  .btn-next:focus {
+    background-color: #084bcc;
+    outline: none;
+}
+
+/* Scrollbar styling for time slots on WebKit */
+.calender-main  .time-slots-container::-webkit-scrollbar {
+    width: 4px;
+}
+.calender-main  .time-slots-container::-webkit-scrollbar-thumb {
+    background-color: rgba(13, 110, 253, 0.3);
+    border-radius: 4px;
+}

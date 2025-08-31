@@ -1,0 +1,20 @@
+/* Responsive: stack panels on small screens */
+@media (max-width: 767.98px) {
+    .calender-main  {
+        flex-direction: column;
+        min-height: auto;
+    }
+    .calender-main  .left-panel {
+        border-right: none;
+        border-bottom: 3px solid #888;
+        max-width: 100%;
+        padding: 1.5rem 2rem;
+    }
+    .calender-main  .right-panel {
+        padding: 1.5rem 2rem;
+        max-height: 500px;
+    }
+    .calender-main  .time-slots-container {
+        max-height: 250px;
+    }
+}

@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('agent.home',['agent'=>AGENT_INFO['slug']]);
 });
 Route::get('{agent}',\App\Livewire\AgentHome::class)->name('agent.home');
+Route::get('{agent}/{type}',\App\Livewire\Calendar::class)->name('agent.calendar');
