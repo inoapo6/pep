@@ -59,6 +59,7 @@
                 <div class="timezone" tabindex="0" aria-haspopup="listbox" role="combobox" aria-expanded="false" aria-label="Select Time Zone">
                     <i class="bi bi-globe-asia-australia"></i>
                     <select id="timezoneSelect" class="form-select form-select-sm" aria-label="Time zone selection" style="width:auto; border:none; background:transparent; padding:0;">
+                        {!! getTimezoneDropdown() !!}
                     </select>
                 </div>
             </div>
@@ -148,8 +149,7 @@
             container.empty();
             let startTime = new Date(selectedDate);
             startTime.setHours(0, 0, 0, 0);
-            // Generate 15 min increments
-            let slotsCount = 96; // 24h * 4
+            let slotsCount = 14;
             for (let i = 0; i < slotsCount; i++) {
                 let slotDate = new Date(startTime.getTime() + i * 15 * 60000);
                 let timeFormatted = formatTime(slotDate);
@@ -158,30 +158,30 @@
         }
 
         function populateTimeZones() {
-            const select = $('#timezoneSelect');
-            const timeZones = [{
-                value: "Asia/Dhaka",
-                label: "Asia/Dhaka"
-            }, {
-                value: "America/New_York",
-                label: "America/New_York"
-            }, {
-                value: "Europe/London",
-                label: "Europe/London"
-            }, {
-                value: "Asia/Tokyo",
-                label: "Asia/Tokyo"
-            }, {
-                value: "Australia/Sydney",
-                label: "Australia/Sydney"
-            }];
-            timeZones.forEach(tz => {
-                let option = `
-			<option value="${tz.value}">${tz.label}</option>`;
-                select.append(option);
-            });
-            // Set default to Asia/Dhaka
-            select.val('Asia/Dhaka');
+            // const select = $('#timezoneSelect');
+            // const timeZones = [{
+            //     value: "Asia/Dhaka",
+            //     label: "Asia/Dhaka"
+            // }, {
+            //     value: "America/New_York",
+            //     label: "America/New_York"
+            // }, {
+            //     value: "Europe/London",
+            //     label: "Europe/London"
+            // }, {
+            //     value: "Asia/Tokyo",
+            //     label: "Asia/Tokyo"
+            // }, {
+            //     value: "Australia/Sydney",
+            //     label: "Australia/Sydney"
+            // }];
+            // timeZones.forEach(tz => {
+            //     let option = `
+			// <option value="${tz.value}">${tz.label}</option>`;
+            //     select.append(option);
+            // });
+            // // Set default to Asia/Dhaka
+            // select.val('Asia/Dhaka');
             updateTimeZoneLabel();
         }
 
@@ -198,7 +198,6 @@
                 let minutes = Math.abs(offsetMinutes) % 60;
                 let sign = offsetMinutes >= 0 ? '+' : '-';
                 let formattedOffset = `UTC${sign}${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}`;
-                // We won't update visible text here to keep original format as in screenshot, but could do so.
             } catch (e) {
                 // ignore errors
             }

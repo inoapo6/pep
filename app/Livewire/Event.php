@@ -10,9 +10,12 @@ use Livewire\Component;
 #[Layout('layouts.app')]
 class Event extends Component
 {
-    public function mount(): void
+    public $type;
+    public $agent;
+    public function mount($agent, $type): void
     {
-
+        $this->type = $type;
+        $this->agent = $agent;
     }
     public function render()
     {
@@ -23,6 +26,8 @@ class Event extends Component
         if (empty($option)) {
             abort(404);
         }
-        return view('livewire.event');
+        return view('livewire.event')->with([
+            'option' => $option
+        ]);
     }
 }

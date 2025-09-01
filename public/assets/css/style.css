@@ -300,9 +300,9 @@ a{
     user-select: none;
     border: 1px solid transparent;
     transition:
-            background-color 0.3s ease,
-            color 0.3s ease,
-            box-shadow 0.3s ease;
+        background-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
     position: relative;
 }
 .calender-main .date-item.disabled {
@@ -441,4 +441,71 @@ a{
 .calender-main  .time-slots-container::-webkit-scrollbar-thumb {
     background-color: rgba(13, 110, 253, 0.3);
     border-radius: 4px;
+}
+.event-main{
+    min-width: 900px;
+    max-width: 1060px;
+    min-height: 700px;
+}
+.event-main .left-panel{
+    width: 35%;
+}
+.event-main .right-panel{
+    width: 45%;
+}
+.btn-primary-round{
+    border-radius: 40px;
+    background-color: #006bff;
+    border-color: #006bff;
+    font-size: 14px;
+    line-height: 20px;
+    min-height: 40px;
+    padding: 8px 16px;
+}
+.btn-primary-round:hover{
+    background-color: #004eba;
+    border-color: #004eba;
+}
+.btn-primary-outline-round{
+    color: #004eba;
+    background: #fff;
+    border: 1px solid #004eba;
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: 40px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+.info-row svg{
+    width: 20px;
+    height: 20px;
+}
+.event-main .label{
+    font-size: 14px;
+    font-weight: 600;
+}
+.event-main .label a{
+    color: #004eba;
+    text-decoration: none;
+    font-weight: bold;
+}
+.event-main .label a:hover{
+    text-decoration: underline;
+}
+.event-main .right-panel input.form-control,
+.event-main .right-panel textarea.form-control{
+    border-color: #a6bbd1;
+}
+.event-main .right-panel input.form-control:focus,
+.event-main .right-panel textarea.form-control:focus{
+    border-color: #006bff;
+    box-shadow: inset 0 0 0 1px #006bff;
+    outline: none;
 }
