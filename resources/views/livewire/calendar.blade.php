@@ -1,5 +1,5 @@
 <div>
-    <div class="calender-main mx-auto">
+    <div class="calender-main mx-auto" wire:ignore>
         <div class="left-panel d-flex flex-column">
             <a href="{{route('agent.home',['agent' => AGENT_INFO['slug']])}}" type="button" class="back-btn" aria-label="Back">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" class="bi bi-arrow-left" viewBox="0 0 16 16">
@@ -8,7 +8,7 @@
             </a>
             <div class="profile-info mt-2">
                 <div class="small-muted">{{AGENT_INFO['name']}}</div>
-                <h1>Help with JazzHR</h1>
+                <h1>{{$option->name}}</h1>
             </div>
             <div>
                 <div class="info-row">
@@ -54,7 +54,7 @@
                     <div>SAT</div>
                     <div>SUN</div>
                 </div>
-                <div class="dates-grid" id="datesGrid" role="list" aria-label="Calendar Dates"></div>
+                <div  class="dates-grid" id="datesGrid" role="list" aria-label="Calendar Dates"></div>
                 <p style="padding: 0;margin: 0;font-weight:bold;">Time zone</p>
                 <div class="timezone" tabindex="0" aria-haspopup="listbox" role="combobox" aria-expanded="false" aria-label="Select Time Zone">
                     <i class="bi bi-globe-asia-australia"></i>
@@ -68,7 +68,7 @@
                     <div id="selectedTime" class="time-slot selected"></div>
                     <button id="btnNext" class="btn-next" type="button">Next</button>
                 </div>
-                <div class="time-slots-container" id="timeSlotsContainer" aria-label="Available Time Slots" role="list"></div>
+                <div  class="time-slots-container" id="timeSlotsContainer" aria-label="Available Time Slots" role="list"></div>
             </div>
         </div>
     </div>
@@ -100,6 +100,7 @@
                 month: 'long'
             };
             $('#monthYear').text(currentDate.toLocaleDateString(locale, options));
+            @this.set('month',moment(currentDate).format("YYYY-MM"))
         }
         // Generate calendar dates grid
         // JavaScript
@@ -214,6 +215,7 @@
                 $('#selectedTimeContainer').hide();
                 $('#timeSlotsContainer').show();
                 $('.calender-main').addClass('is-date');
+                @this.set('date',moment(selectedDate).format("YYYY-MM-DD"))
             }
         });
         $('#prevMonth').on('click', function() {
@@ -229,25 +231,21 @@
         // Time slot selection
         $('#timeSlotsContainer').on('click keypress', '.time-slot', function(e) {
             if (e.type === 'click' || (e.type === 'keypress' && (e.key === 'Enter' || e.key === ' '))) {
-                // $('.time-slot').removeClass('selected');
-                // $(this).addClass('selected');
-                // selectedTimeSlot = $(this).data('time');
-                // $('#selectedTime').text(selectedTimeSlot);
-                // $('#selectedTimeContainer').show();
-                // // Scroll selected into view if necessary
-                // // Commented out because container always scrollable but better UX could be added
                 e.preventDefault();
                 $('.time-slot').each(function (){
                     $(this).parent('div').removeClass('next__button');
                     $(this).parent('div').find('div > div').empty();
                 });
                 $(this).parent('div').addClass('next__button');
-                $(this).parent('div').find('div > div').append('<button class="btn-next">Next</button>');
+                $(this).parent('div').find('div > div').append(`<button  class="btn-next">Next</button>`);
+                selectedTimeSlot = $(this).data('time');
             }
         });
-        // Next button click
-        $('#btnNext').on('click', function() {
-            alert(`You selected ${selectedDate.toLocaleDateString()} at ${selectedTimeSlot}. Proceeding to next step.`);
+
+        //Next button click
+        $(document).on('click','.btn-next', function() {
+            window.Livewire.dispatch('nextPage',{date:moment(selectedDate).format('YYYY-MM-DD'),time:moment(selectedTimeSlot,"hh:mm A").format("HH:mm:ss")});
+            //alert(`You selected ${selectedDate.toLocaleDateString()} at ${selectedTimeSlot}. Proceeding to next step.`);
         });
         // Timezone select change
         $('#timezoneSelect').on('change', function() {

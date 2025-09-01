@@ -11,9 +11,17 @@ use Livewire\Component;
 #[Layout('layouts.app')]
 class AgentHome extends Component
 {
-    public $date;
+    public $agent;
+
+    public function mount($agent): void
+    {
+        $this->agent = $agent;
+    }
     public function render()
     {
+        if (!($this->agent === AGENT_INFO['slug'])) {
+            abort(404);
+        }
         $options = AgentOption::all();
         return view('livewire.agent-home')->with([
             'options'=>$options

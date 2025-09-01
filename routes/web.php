@@ -18,3 +18,4 @@ Route::get('/', function () {
 });
 Route::get('{agent}',\App\Livewire\AgentHome::class)->name('agent.home');
 Route::get('{agent}/{type}',\App\Livewire\Calendar::class)->name('agent.calendar');
+Route::get('{agent}/{type}/{datetime}',\App\Livewire\Event::class)->name('agent.event');
