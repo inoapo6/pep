@@ -21,6 +21,8 @@ class Calendar extends Component
     public $month;
     public $type;
     public $agent;
+    public $timezone;
+    public $timezoneName;
     public function mount($agent, $type)
     {
         $this->month ??= Carbon::now()->format('Y-m');
@@ -30,10 +32,11 @@ class Calendar extends Component
 
     public function nextPage($date,$time)
     {
+        session()->put('timezone', $this->timezoneName);
         return $this->redirect(route('agent.event',[
             'agent' => $this->agent,
             'type' => $this->type,
-            'datetime' => $date.'T'.$time,
+            'datetime' => $date.'T'.$time.$this->timezone,
             'back' => $this->back,
             'month' => $this->month,
             'date' => $this->date

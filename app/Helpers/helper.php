@@ -13,7 +13,7 @@ function getTimezoneDropdown()
         $sign     = $offset >= 0 ? '+' : '-';
         $formattedOffset = sprintf("%s%02d:%02d", $sign, abs($hours), abs($minutes));
         $now = Carbon::now($timezone)->format('h:i A');
-        $html .= '<option value="' . $formattedOffset . '">' . $timezone . ' (' . $now . ')</option>';
+        $html .= '<option data-name="'.$timezone.'" value="' . $formattedOffset . '">' . $timezone . ' (' . $now . ')</option>';
     }
     return $html;
 }

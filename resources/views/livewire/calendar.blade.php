@@ -158,50 +158,12 @@
         }
 
         function populateTimeZones() {
-            // const select = $('#timezoneSelect');
-            // const timeZones = [{
-            //     value: "Asia/Dhaka",
-            //     label: "Asia/Dhaka"
-            // }, {
-            //     value: "America/New_York",
-            //     label: "America/New_York"
-            // }, {
-            //     value: "Europe/London",
-            //     label: "Europe/London"
-            // }, {
-            //     value: "Asia/Tokyo",
-            //     label: "Asia/Tokyo"
-            // }, {
-            //     value: "Australia/Sydney",
-            //     label: "Australia/Sydney"
-            // }];
-            // timeZones.forEach(tz => {
-            //     let option = `
-			// <option value="${tz.value}">${tz.label}</option>`;
-            //     select.append(option);
-            // });
-            // // Set default to Asia/Dhaka
-            // select.val('Asia/Dhaka');
-            updateTimeZoneLabel();
+            var timezone = $('#timezoneSelect').val();
+            var timezoneName = $('#timezoneSelect').find('option:selected').data('name');
+            @this.set('timezone',timezone);
+            @this.set('timezoneName',timezoneName);
         }
 
-        function updateTimeZoneLabel() {
-            const tzSelect = $('#timezoneSelect');
-            const tzString = tzSelect.val();
-            let now = new Date();
-            // Use Intl to get offset
-            try {
-                const offsetMinutes = -(new Date(now.toLocaleString('en-US', {
-                    timeZone: tzString
-                })).getTimezoneOffset());
-                let hours = Math.floor(Math.abs(offsetMinutes) / 60);
-                let minutes = Math.abs(offsetMinutes) % 60;
-                let sign = offsetMinutes >= 0 ? '+' : '-';
-                let formattedOffset = `UTC${sign}${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}`;
-            } catch (e) {
-                // ignore errors
-            }
-        }
         $('#datesGrid').on('click keypress', '.date-item', function(e) {
             if (e.type === 'click' || (e.type === 'keypress' && (e.key === 'Enter' || e.key === ' '))) {
                 const newDate = new Date($(this).data('date'));
@@ -248,7 +210,10 @@
         });
         // Timezone select change
         $('#timezoneSelect').on('change', function() {
-            updateTimeZoneLabel();
+            var timezone = $('#timezoneSelect').val();
+            var timezoneName = $('#timezoneSelect').find('option:selected').data('name');
+            @this.set('timezone',timezone);
+            @this.set('timezoneName',timezoneName);
         });
         // Initialization
         function init() {
