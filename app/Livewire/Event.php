@@ -4,9 +4,13 @@ namespace App\Livewire;
 
 use App\Models\AgentOption;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Session;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Illuminate\Support\Facades\Validator;
+use Ramsey\Uuid\Uuid;
+
 #[Title('Enter Booking Details - Calendly')]
 #[Layout('layouts.app')]
 class Event extends Component
@@ -16,6 +20,8 @@ class Event extends Component
     public $datetime;
     public $timeSlotMenuString;
     public $timezoneSlotMenuString;
+    public $state = [];
+    public $guestEnabled;
 
     public function mount($agent, $type,$datetime): void
     {
@@ -24,8 +30,23 @@ class Event extends Component
         $this->datetime = $datetime;
         $this->timeSlotMenuString = $this->generateTimeSlotMenuString($this->datetime);
         $this->timezoneSlotMenuString = session()->get('timezone');
+        $this->guestEnabled = false;
+        $this->initState();
     }
 
+    function guestEnabledFn()
+    {
+        $this->guestEnabled = true;
+    }
+    public function initState()
+    {
+        $this->state = [
+            'name' => '',
+            'email' => '',
+            'notes' => '',
+            'guest' => '',
+        ];
+    }
     public function getTimezoneName($timeString)
     {
         $carbon = new Carbon($timeString, null);
@@ -38,6 +59,29 @@ class Event extends Component
         $end = $start->copy()->addMinutes(15);
         $formatted = $start->format('g:ia') . ' - ' . $end->format('g:ia') . ', ' . $start->format('l, F d, Y');
         return $formatted;
+    }
+
+    public function store()
+    {
+        $validator = Validator::make($this->state,[
+            'name' => ['required', 'string','max:255'],
+            'email' => ['required', 'string','email','max:255']
+        ])->validate();
+        $id = Uuid::uuid4()->toString();
+        $data = [
+            'id'=>$id,
+            'name' => $this->state['name'],
+            'email' => $this->state['email'],
+            'notes' => $this->state['notes'],
+            'guest' => $this->guestEnabled ? $this->state['guest'] : null,
+            'datetime' => $this->datetime,
+            'type' => $this->type,
+            'agent' => $this->agent,
+            'timezone' => $this->timezoneSlotMenuString,
+            'time_slot' => $this->timeSlotMenuString,
+        ];
+        Session::put('invitee_data_'.$id, $data);
+        $this->redirect(route('agent.invitee',['agent' => $this->agent,'type' => $this->type,'uuid' => $id]),true);
     }
     public function render()
     {

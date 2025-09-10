@@ -445,7 +445,10 @@ a{
 .event-main{
     min-width: 900px;
     max-width: 1060px;
-    min-height: 700px;
+    min-height: 650px;
+}
+.event-main.calender-main{
+    margin-top:50px;
 }
 .event-main .left-panel{
     width: 35%;
@@ -499,12 +502,12 @@ a{
 .event-main .label a:hover{
     text-decoration: underline;
 }
-.event-main .right-panel input.form-control,
-.event-main .right-panel textarea.form-control{
+.event-main .right-panel input.form-control:not(.is-invalid),
+.event-main .right-panel textarea.form-control:not(.is-invalid){
     border-color: #a6bbd1;
 }
-.event-main .right-panel input.form-control:focus,
-.event-main .right-panel textarea.form-control:focus{
+.event-main .right-panel input.form-control:focus:not(.is-invalid),
+.event-main .right-panel textarea.form-control:focus:not(.is-invalid){
     border-color: #006bff;
     box-shadow: inset 0 0 0 1px #006bff;
     outline: none;

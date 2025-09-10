@@ -40,28 +40,43 @@
         </div>
         <div class="right-panel">
             <h2>Enter Details</h2>
-            <form action="" method="POST">
+            <form wire:submit.prevent="store" method="POST">
                 <div class="mb-3">
                     <label for="name">Name<sub>*</sub></label>
-                    <input type="text" class="form-control" id="name" name="name" required />
-                </div>
-                <div class="mb-2">
-                    <label for="email">Email<sub>*</sub></label>
-                    <input type="text" class="form-control" id="email" name="email" required />
+                    <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" wire:model="state.name" autocomplete="on" />
+                    @error('name')
+                        <span class="text-danger" style="font-size: 12px;">{{ $message }}</span>
+                    @enderror
                 </div>
                 <div class="mb-3">
-                    <button type="button" class="btn-primary-outline-round">Add Guests</button>
+                    <label for="email">Email<sub>*</sub></label>
+                    <input type="text" class="form-control @error('email') is-invalid @enderror" id="email" wire:model="state.email" />
+                    @error('email')
+                    <span class="text-danger" style="font-size: 12px;">{{ $message }}</span>
+                    @enderror
                 </div>
+                @if(!$guestEnabled)
+                <div class="mb-3">
+                    <a href="#" wire:click.prevent="guestEnabledFn" class="btn-primary-outline-round">Add Guests</a>
+                </div>
+                @endif
+                @if($guestEnabled)
+                <div class="mb-3">
+                    <label for="guest">Guest Email(s)</label>
+                    <textarea class="form-control" id="guest" wire:model="state.guest" ></textarea>
+                    <p>Notify up to 10 additional guests of the scheduled event.</p>
+                </div>
+                @endif
                 <div class="mb-3">
                     <label for="notes" style="font-size: 14px;font-weight: 600;">Please share anything that will help prepare for our meeting.</label>
-                    <textarea class="form-control" id="notes" name="notes" ></textarea>
+                    <textarea class="form-control" id="notes" wire:model="state.notes" name="notes" ></textarea>
                 </div>
                 <div>
                     <p class="label">By proceeding, you confirm that you have read and agree to <a href="javascript:void(0)">Calendly's Terms of Use</a> and
                         <a href="">Privacy Notice.</a></p>
                 </div>
                 <div>
-                    <button class="btn btn-primary btn-primary-round ">Schedule Event</button>
+                    <button type="submit" class="btn btn-primary btn-primary-round ">Schedule Event</button>
                 </div>
             </form>
         </div>

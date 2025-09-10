@@ -77,10 +77,23 @@
 @script
 <script>
     $(function() {
+
+        autoSelectTimezoneByName();
+        function autoSelectTimezoneByName(){
+            var timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            console.log(timezone)
+            if(timezone){
+                $('#timezoneSelect option').each(function (){
+                    if($(this).data('name') == timezone){
+                        $(this).prop('selected',true);
+                    }
+                });
+                populateTimeZones();
+            }
+        }
         // Variables
         const weekdays = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
         const locale = 'en-US';
-        // Time format helper
         function formatTime(date) {
             // format to 12h am/pm with lowercase
             return date.toLocaleTimeString(locale, {
