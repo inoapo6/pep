@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\AgentOption;
 use Illuminate\Database\Seeder;
 
 class AgentOptionSeeder extends Seeder
@@ -10,26 +11,27 @@ class AgentOptionSeeder extends Seeder
     {
         $options = [
             [
-                'name'=>'JazzHR Follow Up',
-                'slug'=>'jazzhr-follow-up',
+                'name'=>'Initial Screening Call',
+                'slug'=>'initial-screening-call',
                 'color'=>'circle-pink'
             ],
             [
-                'name'=>'Help with JazzHR',
-                'slug'=>'help-with-jazzhr',
+                'name'=>'Interview for Open Position',
+                'slug'=>'interview-for-open-position',
                 'color'=>'circle-green'
             ],
             [
-                'name'=>"Let's have a quick chat",
-                'slug'=>'let-s-have-a-quick-chat',
+                'name'=>"Career Consultation",
+                'slug'=>'career-consultation',
                 'color'=>'circle-cyan'
             ],
             [
-                'name'=>"JazzHR Demo",
-                'slug'=>'jazzhr-demo',
+                'name'=>"Follow-Up & Next Steps",
+                'slug'=>'follow-up-next-steps',
                 'color'=>'circle-purple'
             ]
         ];
+        AgentOption::truncate();
         //if not exists, create but only check with slug
         foreach ($options as $option) {
             \App\Models\AgentOption::firstOrCreate(
