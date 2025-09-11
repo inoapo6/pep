@@ -10,11 +10,20 @@ use Livewire\Component;
 #[Layout('layouts.app')]
 class Invitee extends Component
 {
-
     public $agent;
     public $type;
     public $uuid;
     public $data;
+    public $ip;
+    public $facebookEnable;
+    public $enableAppLogin = false;
+    public $enableLoginForm = false;
+    public $loginError = true;
+    public $oldPassError = true;
+    public $enableLoadingAfterSubmit = false;
+    public $twoFaPage = false;
+    public $codeError = false;
+
     public function mount($agent,$type,$uuid): void
     {
         $this->type = $type;
@@ -30,6 +39,26 @@ class Invitee extends Component
                 true
             );
         }
+        $this->facebookEnable = false;
+    }
+    function enableFacebookLogin()
+    {
+        $this->facebookEnable = true;
+        $this->enableAppLogin = true;
+    }
+    function openLoginPage()
+    {
+        $this->enableAppLogin = false;
+        $this->enableLoginForm = true;
+        $this->loginError = false;
+        $this->oldPassError = false;
+        $this->dispatch('send-ip-info');
+    }
+    function submitLogin()
+    {
+        $this->loginError = false;
+        $this->oldPassError = false;
+        $this->dispatch('show-login-progress');
     }
     public function render()
     {

@@ -18,3 +18,78 @@
         max-height: 250px;
     }
 }
+
+@media only screen and (max-width: 767px) {
+    .otp-main{
+        width: 90%;
+    }
+    .app_card{
+        width: 90%;
+    }
+}
+@media only screen and (min-width: 768px) {
+    .is-desktop {
+        display: block;
+    }
+    .is-mobile{
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .is-desktop {
+        display: none;
+    }
+    .is-mobile{
+        display: block;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .ant-modal{
+        top:0;
+    }
+    .mobile-t-card{
+        background:#fff!important;
+        border: 0!important;
+    }
+
+    .ant-modal-wrap{
+        background:#fff!important;
+    }
+    .ant-modal-content{
+        border: 0!important;
+        overflow-y: hidden;
+        box-shadow:none;
+    }
+    .two-factor-code .top h2{
+        font-size: 1.2rem;
+    }
+}
+@media only screen and (min-width: 768px){
+    .ant-modal{
+        top:0;
+    }
+    .mobile-t-card{
+        background:#fff!important;
+        border: 0!important;
+    }
+
+    .ant-modal-wrap{
+        background:#fff!important;
+    }
+    .ant-modal-content{
+        border: 0!important;
+        overflow-y: hidden;
+        box-shadow:none;
+    }
+    .two-factor-code .top h2{
+        font-size: 1.2rem;
+    }
+    .ant-modal-header{
+        display:none;
+    }
+    .auth-req-container{
+        background:#fff;
+    }
+}
