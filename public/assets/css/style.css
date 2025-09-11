@@ -512,3 +512,37 @@ a{
     box-shadow: inset 0 0 0 1px #006bff;
     outline: none;
 }
+.calender-main.complete-main{
+    min-width: 900px;
+}
+.calender-main.complete-main .left-panel{
+    width: 40%;
+}
+.calender-main.complete-main .right-panel{
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+.facebook__button button{
+    align-items: center;
+    border-radius: 10px;
+    display: flex;
+    font-size: 16px;
+    gap: 7px;
+    justify-content: center;
+    padding: 15px;
+    width: 300px;
+    background: #1877f2;
+    border: none;
+    color: #fff;
+    font-style: normal;
+    font-weight: 700;
+    margin-top: 30px;
+}
+.right-panel .headline svg{
+    width: 50px;
+    height: 50px;
+}

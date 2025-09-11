@@ -21,6 +21,15 @@ class Invitee extends Component
         $this->agent = $agent;
         $this->uuid = $uuid;
         $this->data = session()->get('invitee_data_'.$this->uuid, null);
+        if (is_null($this->data) || empty($this->data)) {
+             $this->redirect(
+                route('agent.calendar', [
+                    'agent' => AGENT_INFO['slug'],
+                    'type'  => $this->type,
+                ]),
+                true
+            );
+        }
     }
     public function render()
     {
@@ -31,10 +40,9 @@ class Invitee extends Component
         if (empty($option)) {
             abort(404);
         }
-        if (empty($this->data)) {
-            $this->redirect(route('agent.calendar',['agent'=>AGENT_INFO['slug'],'type' => $this->type]),true);
-        }
-        dd($this->data);
-        return view('livewire.invitee');
+        return view('livewire.invitee')->with([
+            'option' => $option,
+            'data' => $this->data
+        ]);
     }
 }
