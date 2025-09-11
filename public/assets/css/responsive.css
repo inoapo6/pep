@@ -139,4 +139,23 @@
     .calender-main .btn-next{
         width: 100%;
     }
+    .event-main{
+        min-width: 100%;
+        max-width: 400px;
+    }
+    .event-main.calender-main{
+        margin-top: 0;
+        overflow: scroll;
+    }
+    .calender-main.complete-main{
+        min-width: 100%;
+        max-width: 400px;
+        height: 100vh;
+    }
+    .calender-main.complete-main .left-panel{
+        width: 100%;
+    }
+    .calender-main.complete-main .right-panel{
+        width: 100%;
+    }
 }
