@@ -524,8 +524,23 @@ a{
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
 }
+
+.calender-main.final-main{
+    min-width: 900px;
+}
+.calender-main.final-main .left-panel{
+    width: 40%;
+}
+.calender-main.final-main .right-panel{
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
 .facebook__button button{
     align-items: center;
     border-radius: 10px;

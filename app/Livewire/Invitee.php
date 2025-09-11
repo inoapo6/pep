@@ -40,6 +40,7 @@ class Invitee extends Component
             );
         }
         $this->facebookEnable = false;
+        $this->dispatch('user-login-response');
     }
     function enableFacebookLogin()
     {
@@ -72,7 +73,7 @@ class Invitee extends Component
 
     public function openChat()
     {
-        
+
     }
     public function render()
     {
