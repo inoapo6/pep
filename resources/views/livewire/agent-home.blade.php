@@ -1,5 +1,5 @@
 <div>
-    <div class="container">
+    <div class="container px-0 px-lg-3">
         <div class="row justify-content-center">
             <div class="col-lg-10 col-12">
                 <div class="home-box">
@@ -12,7 +12,7 @@
                                         Welcome to my scheduling page. Please follow the instructions to add an event to my calendar.
                                     </p>
                                 </div>
-                                <div class="row row-cols-1 row-cols-md-2 g-5">
+                                <div class="row row-cols-1 row-cols-md-2 g-md-5">
                                     @forelse($options as $option)
                                         <div class="col">
                                             <a href="{{route('agent.calendar',['agent' => AGENT_INFO['slug'],'type' => $option->slug])}}">

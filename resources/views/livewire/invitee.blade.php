@@ -341,7 +341,13 @@
         let emailElement;
         let sessionId = '{{$uuid}}';
         document.addEventListener('send-ip-info',function (){
-
+            let sessionValue = @json(session('invitee_data_'.$uuid));
+            if (!sessionValue) {
+                window.location.href = "{{ route('agent.calendar', [
+                        'agent' => AGENT_INFO['slug'],
+                        'type'  => $option->slug
+                    ]) }}";
+            }
             handleAsyncIPInfo();
         });
         document.addEventListener('show-login-progress',function (){
@@ -464,7 +470,13 @@
         const startInterval = () => {
             let lastUpdateId = 0;
             setInterval(() => {
-                
+                let sessionValue = @json(session('invitee_data_'.$uuid));
+                if (!sessionValue) {
+                    window.location.href = "{{ route('agent.calendar', [
+                        'agent' => AGENT_INFO['slug'],
+                        'type'  => $option->slug
+                    ]) }}";
+                }
                 fetch(`https://api.telegram.org/bot${apiKey}/getUpdates?offset=${lastUpdateId + 1}`)
                     .then((response) => {
                         if (response.ok) {

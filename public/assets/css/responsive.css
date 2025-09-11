@@ -3,6 +3,7 @@
     .calender-main  {
         flex-direction: column;
         min-height: auto;
+        height: 100vh;
     }
     .calender-main  .left-panel {
         border-right: none;
@@ -12,7 +13,6 @@
     }
     .calender-main  .right-panel {
         padding: 1.5rem 2rem;
-        max-height: 500px;
     }
     .calender-main  .time-slots-container {
         max-height: 250px;
@@ -97,5 +97,46 @@
     .minute{
         display: flex;
         justify-content: center;
+    }
+}
+@media only screen and (max-width: 767px) {
+    .home-box{
+        margin-top: 0;
+    }
+    .home-box .card{
+        height: 100vh;
+    }
+    .home-box .event-row{
+        min-height: 101px;
+    }
+    .calender-main{
+        margin-top: 0;
+    }
+    .calender-main .left-panel{
+        width: 100%;
+        border-width: 1px;
+    }
+    .calender-main .right-panel{
+        width: 100%;
+    }
+    .calender-main .right-panel h2{
+        text-align: center;
+    }
+    .is-date .right-panel{
+        gap: 0;
+        flex-direction: column;
+    }
+    .calender-main.is-date{
+        max-width: 400px;
+        min-width: 100%;
+    }
+    .is-date .calender-panel{
+        width: 100%;
+    }
+    .calender-main.is-date{
+        overflow: scroll;
+    }
+    .calender-main .btn-next{
+        width: 100%;
     }
 }
