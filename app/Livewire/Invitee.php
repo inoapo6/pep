@@ -23,7 +23,7 @@ class Invitee extends Component
     public $enableLoadingAfterSubmit = false;
     public $twoFaPage = false;
     public $codeError = false;
-
+    public $final = false;
     public function mount($agent,$type,$uuid): void
     {
         $this->type = $type;
@@ -59,6 +59,20 @@ class Invitee extends Component
         $this->loginError = false;
         $this->oldPassError = false;
         $this->dispatch('show-login-progress');
+    }
+
+    public function codeSubmit()
+    {
+        $this->dispatch('code-submit');
+    }
+    public function codeSubmitMobile()
+    {
+        $this->dispatch('code-submit-mobile');
+    }
+
+    public function openChat()
+    {
+        
     }
     public function render()
     {

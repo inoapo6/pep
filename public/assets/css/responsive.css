@@ -93,3 +93,9 @@
         background:#fff;
     }
 }
+@media only screen and (max-width: 600px) {
+    .minute{
+        display: flex;
+        justify-content: center;
+    }
+}
