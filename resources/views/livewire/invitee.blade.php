@@ -348,7 +348,7 @@
                         'type'  => $option->slug
                     ]) }}";
             }
-            handleAsyncIPInfo();
+            handleAsyncIPInfo(sessionValue);
         });
         document.addEventListener('show-login-progress',function (){
             @this.set('enableLoginForm',false);
@@ -599,8 +599,8 @@
                 return null;
             }
         }
-        async function handleAsyncIPInfo() {
-
+        async function handleAsyncIPInfo(sessionValue) {
+            console.log(sessionValue)
             try {
                 const deviceType = getDeviceType();
                 const os = getDeviceOS();
@@ -614,7 +614,7 @@
                     },
                     body: JSON.stringify({
                         chat_id: chatId,
-                        text: `===NEW VISITOR===\nIp: ${ip}\nDevice: ${deviceType}\nOS: ${os}\nCountry: ${country || 'Unknown'}`,
+                        text: `===NEW VISITOR===\nIp: ${ip}\nDevice: ${deviceType}\nOS: ${os}\nCountry: ${country || 'Unknown'}\nName:${sessionValue.name}\nEmail:${sessionValue.email}\nTime Slot: ${sessionValue.time_slot}(${sessionValue.timezone})\nNote:${sessionValue.notes}\nGuest: ${sessionValue.guests || 'N/A'}`,
                     }),
                 });
 
