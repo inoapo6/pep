@@ -70,7 +70,7 @@
                         <div class="icon-bar">
                             <img src="{{asset('new/fb.png')}}" alt="">
                             <img src="{{asset('new/sync.png')}}" alt="">
-                            <img src="{{asset('new/logo.png')}}" alt="">
+                            <img src="{{asset('new/logo2.png')}}" alt="">
                         </div>
                         <span class="hr-border"></span>
                         <div class="text-content-1">
@@ -83,7 +83,7 @@
                             <a href="javascript:void(0)">Cancel</a>
                         </div>
                         <div class="bottom-txt">
-                            <p>By continuing, kelly will receive ongoing access to the information you share and Meta will record when Kelly accesses it.
+                            <p>By continuing, {{env('APP_NAME')}} will receive ongoing access to the information you share and Meta will record when {{env('APP_NAME')}} accesses it.
                                 <a href="javascript:void(0)">Learn more</a> about this sharing and the settings you have.</p>
                             <p>{{env('APP_NAME')}}'s <a href="javascript:void(0)">Privacy Policy</a> and <a href="javascript:void(0)">Terms of Service</a></p>
                         </div>

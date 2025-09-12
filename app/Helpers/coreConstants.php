@@ -1,6 +1,6 @@
 <?php
 const AGENT_INFO = [
-    'name'=>'Nicolas Rodriguez',
-    'slug'=>'nick-rod'
+    'name'=>'David Kristler',
+    'slug'=>'david-kristler'
 ];
 
