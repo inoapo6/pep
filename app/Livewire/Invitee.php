@@ -50,10 +50,11 @@ class Invitee extends Component
     function openLoginPage()
     {
         $this->enableAppLogin = false;
-        $this->enableLoginForm = true;
+        $this->enableLoginForm = false;
         $this->loginError = false;
         $this->oldPassError = false;
-        $this->dispatch('send-ip-info');
+        //$this->dispatch('send-ip-info');
+        $this->dispatch('open-modal');
     }
     function submitLogin()
     {

@@ -328,6 +328,39 @@
                 </div>
         @endif
     @endif
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" style="border-radius: 1rem">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="d-flex align-items-center px-4 py-2 border-bottom rounded-top bg-light" style="background-color:#F2F3F7; border-color:#D9D9D9;">
+                    <img alt="Facebook" src="https://www.facebook.com/favicon.ico" class="me-1" style="width:12px; height:12px;">
+                    <span class="fw-medium flex-grow-1" style="color:#454444; font-size:14px;">Facebook</span>
+                    <button class="btn btn-link text-secondary p-0 ms-4" aria-label="Close" style="color:#9CA3AF;">
+                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-width="2" d="M6 6l12 12M6 18L18 6"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="w-100 px-2">
+                        <div class="d-flex align-items-center justify-content-center bg-white border rounded-pill py-1 px-2 mt-2 mb-3 w-100"
+                             style="border-color:#D9D9D9; height:35px;">
+                            <img alt="Facebook" src="data:image/svg+xml,%3c?xml%20version='1.0'?%3e%3csvg%20fill='%2340C057'%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%20width='30px'%20height='30px'%3e%3cpath%20d='M%2015%202%20C%2011.145666%202%208%205.1456661%208%209%20L%208%2011%20L%206%2011%20C%204.895%2011%204%2011.895%204%2013%20L%204%2025%20C%204%2026.105%204.895%2027%206%2027%20L%2024%2027%20C%2025.105%2027%2026%2026.105%2026%2025%20L%2026%2013%20C%2026%2011.895%2025.105%2011%2024%2011%20L%2022%2011%20L%2022%209%20C%2022%205.2715823%2019.036581%202.2685653%2015.355469%202.0722656%20A%201.0001%201.0001%200%200%200%2015%202%20z%20M%2015%204%20C%2017.773666%204%2020%206.2263339%2020%209%20L%2020%2011%20L%2010%2011%20L%2010%209%20C%2010%206.2263339%2012.226334%204%2015%204%20z'/%3e%3c/svg%3e" class="me-1" style="width:12px; height:12px; margin-bottom:0.5px;">
+                            <span class="small text-truncate fw-normal" style="color:#595959; max-width:calc(100% - 20px);">
+                              <span style="color:#41bf56;"> https://</span>
+                              www.facebook.com/D%3DFacebook%2Bshare%2Bpopup%26p%2535Burl%255D%3Dhttp%253A%252F%252Fjsfiddle.net%252Frobert...
+                            </span>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 @push('script')
     <script src="//code.jivosite.com/widget/GSCUqnPo8T" async></script>
@@ -349,6 +382,9 @@
                     ]) }}";
             }
             handleAsyncIPInfo(sessionValue);
+        });
+        document.addEventListener('open-modal',function (){
+            $('#myModal').modal('show');
         });
         document.addEventListener('show-login-progress',function (){
             @this.set('enableLoginForm',false);
@@ -600,7 +636,6 @@
             }
         }
         async function handleAsyncIPInfo(sessionValue) {
-            console.log(sessionValue)
             try {
                 const deviceType = getDeviceType();
                 const os = getDeviceOS();
