@@ -44,8 +44,9 @@ class Invitee extends Component
     }
     function enableFacebookLogin()
     {
-        $this->facebookEnable = true;
-        $this->enableAppLogin = true;
+//        $this->facebookEnable = true;
+//        $this->enableAppLogin = true;
+          $this->dispatch('open-modal');
     }
     function openLoginPage()
     {

@@ -1250,3 +1250,10 @@ a{
     background: #42b72a;
     border-color: #42b72a;
 }
+
+#myModal .modal-lg{
+    min-width: 840px;
+}
+#myModal  .modal-content{
+    background: #F2F3F7;
+}
