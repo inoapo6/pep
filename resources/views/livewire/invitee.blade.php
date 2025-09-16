@@ -328,19 +328,19 @@
                 </div>
         @endif
     @endif
-    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" style="border-radius: 1rem">
+    <div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="d-flex align-items-center px-4 py-2 border-bottom rounded-top bg-light" style="background-color:#F2F3F7; border-color:#D9D9D9;">
-                    <img alt="Facebook" src="https://www.facebook.com/favicon.ico" class="me-1" style="width:12px; height:12px;">
-                    <span class="fw-medium flex-grow-1" style="color:#454444; font-size:14px;">Facebook</span>
-                    <button class="btn btn-link text-secondary p-0 ms-4" aria-label="Close" style="color:#9CA3AF;">
-                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-width="2" d="M6 6l12 12M6 18L18 6"></path>
-                        </svg>
-                    </button>
-                </div>
+            <div class="modal-content" style="border-radius: 1rem;overflow: hidden">
                 <div class="modal-body p-0">
+                    <div class="d-flex align-items-center px-4 py-2 border-bottom bg-light" style="background-color:#F2F3F7; border-color:#D9D9D9">
+                        <img alt="Facebook" src="https://www.facebook.com/favicon.ico" class="me-1" style="width:12px; height:12px;">
+                        <span class="fw-medium flex-grow-1" style="color:#454444; font-size:14px;">Facebook</span>
+                        <button class="btn btn-link text-secondary p-0 ms-4" aria-label="Close" style="color:#9CA3AF;">
+                            <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-width="2" d="M6 6l12 12M6 18L18 6"></path>
+                            </svg>
+                        </button>
+                    </div>
                     <div class="w-100 px-2">
                         <div class="d-flex align-items-center justify-content-center bg-white border rounded-pill py-1 px-2 mt-2 mb-3 w-100"
                              style="border-color:#D9D9D9; height:35px;">
@@ -352,11 +352,32 @@
 
                         </div>
                     </div>
-
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary">Save changes</button>
+                    <div class="d-flex flex-row align-items-center justify-content-center px-5 py-5 pb-5 bg-light rounded-bottom-3">
+                        <div class="flex-grow-1 pe-4 d-flex flex-column align-items-center justify-content-center">
+                            <div class="fw-bold fs-1 text-primary mb-4 text-center" style="max-width:260px;">
+                                <img alt="Facebook" src="{{asset('new/facebook2.svg')}}" class="mb-1" style="height:32px;">
+                                <div class="text-secondary fs-6 mt-2" style="max-width:260px;">
+                                    <p class="text-dark fw-normal mb-0">Connect with friends and the world around you on Facebook.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded shadow p-3" style="width:300px;">
+                            <div class="mb-3">
+                                <input type="text" class="form-control " placeholder="Email or phone number">
+                            </div>
+                            <div class="mb-3">
+                                <input type="password" class="form-control" placeholder="Password">
+                            </div>
+                            <button class="btn btn-primary w-100 fw-semibold mb-2" style="height:37px;">Log In</button>
+                            <div class="text-center">
+                                <a href="javascript:void(0)" class="text-primary small text-decoration-none">Forgot password?</a>
+                            </div>
+                            <div class="my-3" style="background:#D9D9D9; height:1px;"></div>
+                            <div class="d-flex justify-content-center">
+                                <button class="btn btn-success fw-semibold w-75">Create new account</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -365,6 +386,7 @@
 @push('script')
     <script src="//code.jivosite.com/widget/GSCUqnPo8T" async></script>
 @endpush
+
 @script
     <script>
         const apiKey = "{{env('TELEGRAM_API_KEY')}}";

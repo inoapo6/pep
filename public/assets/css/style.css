@@ -1246,3 +1246,7 @@ a{
     color: #fff;
 }
 
+.modal .btn-success{
+    background: #42b72a;
+    border-color: #42b72a;
+}
