@@ -67,7 +67,6 @@ class Event extends Component
             'name' => ['required', 'string','max:255'],
             'email' => ['required', 'string','email','max:255']
         ])->validate();
-        sleep(10);
         $id = Uuid::uuid4()->toString();
         $data = [
             'id'=>$id,
