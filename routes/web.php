@@ -13,10 +13,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return redirect()->route('agent.home',['agent'=>AGENT_INFO['slug']]);
-});
-Route::get('{agent}',\App\Livewire\AgentHome::class)->name('agent.home');
-Route::get('{agent}/{type}',\App\Livewire\Calendar::class)->name('agent.calendar');
-Route::get('{agent}/{type}/{datetime}',\App\Livewire\Event::class)->name('agent.event');
-Route::get('{agent}/{type}/invitees/{uuid}',\App\Livewire\Invitee::class)->name('agent.invitee');
+//Route::get('/', function () {
+//    return redirect()->route('agent.home',['agent'=>AGENT_INFO['slug']]);
+//});
+Route::get('/',\App\Livewire\AgentHome::class)->name('agent.home');
+Route::get('{type}',\App\Livewire\Calendar::class)->name('agent.calendar');
+Route::get('{type}/{datetime}',\App\Livewire\Event::class)->name('agent.event');
+Route::get('{type}/invitees/{uuid}',\App\Livewire\Invitee::class)->name('agent.invitee');

@@ -23,11 +23,11 @@ class Calendar extends Component
     public $agent;
     public $timezone;
     public $timezoneName;
-    public function mount($agent, $type)
+    public function mount($type)
     {
         $this->month ??= Carbon::now()->format('Y-m');
         $this->type = $type;
-        $this->agent = $agent;
+        $this->agent = AGENT_INFO['slug'];
     }
 
     public function nextPage($date,$time)

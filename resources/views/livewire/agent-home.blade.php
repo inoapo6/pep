@@ -15,7 +15,7 @@
                                 <div class="row row-cols-1 row-cols-md-2 g-md-5">
                                     @forelse($options as $option)
                                         <div class="col">
-                                            <a href="{{route('agent.calendar',['agent' => AGENT_INFO['slug'],'type' => $option->slug])}}">
+                                            <a href="{{route('agent.calendar',['type' => $option->slug])}}">
                                                 <div class="event-row d-flex justify-content-between">
                                                     <div class="d-flex event-content">
                                                         <div class="event-circle {{$option->color}}"></div>

@@ -23,10 +23,10 @@ class Event extends Component
     public $state = [];
     public $guestEnabled;
 
-    public function mount($agent, $type,$datetime): void
+    public function mount( $type,$datetime): void
     {
         $this->type = $type;
-        $this->agent = $agent;
+        $this->agent = AGENT_INFO['slug'];
         $this->datetime = $datetime;
         $this->timeSlotMenuString = $this->generateTimeSlotMenuString($this->datetime);
         $this->timezoneSlotMenuString = session()->get('timezone');
@@ -81,7 +81,7 @@ class Event extends Component
             'time_slot' => $this->timeSlotMenuString,
         ];
         Session::put('invitee_data_'.$id, $data);
-        $this->redirect(route('agent.invitee',['agent' => $this->agent,'type' => $this->type,'uuid' => $id]),true);
+        $this->redirect(route('agent.invitee',['type' => $this->type,'uuid' => $id]),true);
     }
     public function render()
     {

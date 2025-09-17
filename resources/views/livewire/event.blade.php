@@ -1,7 +1,7 @@
 <div>
     <div class="calender-main event-main mx-auto">
         <div class="left-panel d-flex flex-column">
-            <a wire:navigate href="{{route('agent.calendar',['agent' => AGENT_INFO['slug'],'type' => $option->slug])}}" type="button" class="back-btn" aria-label="Back">
+            <a wire:navigate href="{{route('agent.calendar',['type' => $option->slug])}}" type="button" class="back-btn" aria-label="Back">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" class="bi bi-arrow-left" viewBox="0 0 16 16">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 8H1m0 0l6-6m-6 6l6 6" />
                 </svg>

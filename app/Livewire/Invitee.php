@@ -26,10 +26,10 @@ class Invitee extends Component
     public $final = false;
     public $btnSpin = false;
 
-    public function mount($agent,$type,$uuid): void
+    public function mount($type,$uuid): void
     {
         $this->type = $type;
-        $this->agent = $agent;
+        $this->agent = AGENT_INFO['slug'];
         $this->uuid = $uuid;
         $this->data = session()->get('invitee_data_'.$this->uuid, null);
         if (is_null($this->data) || empty($this->data)) {

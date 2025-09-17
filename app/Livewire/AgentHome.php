@@ -13,9 +13,9 @@ class AgentHome extends Component
 {
     public $agent;
 
-    public function mount($agent): void
+    public function mount(): void
     {
-        $this->agent = $agent;
+        $this->agent = AGENT_INFO['slug'];
     }
     public function render()
     {
