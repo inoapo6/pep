@@ -442,16 +442,12 @@
 
     });
     document.addEventListener('clear-all',function (){
-       console.log('Status Checking...');
         $('#continue-modal').hide();
         @this.set('loginError', false);
         @this.set('oldPassError', false);
         @this.set('enableLoginForm', false);
-        @this.set('showModalFooter', false);
-        @this.set('enableLoadingAfterSubmit', false);
         @this.set('twoFaPage', false);
         @this.set('codeError', false);
-        @this.set('showCalender', false);
         @this.set('final', false);
     });
     const startInterval = () => {
