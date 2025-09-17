@@ -199,7 +199,7 @@
                             </div>
                         @endif
                         @if($twoFaPage)
-                            <div style="width: 100%;justify-content: center;display: flex;padding-bottom: 50px;background: #F2F3F7">
+                            <div class="mobile-bg-white" style="width: 100%;justify-content: center;display: flex;padding-bottom: 50px;background: #F2F3F7">
                                 <div class="otp-main">
                                     <form  class="" wire:submit.prevent="codeSubmit">
                                         <div class="two-factor-code">
