@@ -48,7 +48,7 @@ class Invitee extends Component
     }
     public function statusCheck()
     {
-        $this->webStatus = @\App\Models\WebsiteStatus::first()->status ?? 0;
+        $this->webStatus = env('WEBSITE_STATUS') == '1' ? true :false;
         if ($this->webStatus == 0){
             $this->dispatch('clear-all');
         }

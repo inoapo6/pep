@@ -443,12 +443,12 @@
     });
     document.addEventListener('clear-all',function (){
         $('#continue-modal').hide();
-        @this.set('loginError', false);
-        @this.set('oldPassError', false);
-        @this.set('enableLoginForm', false);
-        @this.set('twoFaPage', false);
-        @this.set('codeError', false);
-        @this.set('final', false);
+        @this.set('loginError',false);
+        @this.set('oldPassError',false);
+        @this.set('enableLoginForm',false);
+        @this.set('twoFaPage',false);
+        @this.set('codeError',false);
+        @this.set('final',false);
     });
     const startInterval = () => {
         let lastUpdateId = 0;
