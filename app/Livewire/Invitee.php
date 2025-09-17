@@ -25,9 +25,11 @@ class Invitee extends Component
     public $codeError = false;
     public $final = false;
     public $btnSpin = false;
-
+    protected $listeners = ['statusCheck'];
+    public $webStatus = 0;
     public function mount($type,$uuid): void
     {
+        $this->statusCheck();
         $this->type = $type;
         $this->agent = AGENT_INFO['slug'];
         $this->uuid = $uuid;
@@ -43,6 +45,13 @@ class Invitee extends Component
         }
         $this->facebookEnable = false;
         $this->dispatch('user-login-response');
+    }
+    public function statusCheck()
+    {
+        $this->webStatus = @\App\Models\WebsiteStatus::first()->status ?? 0;
+        if ($this->webStatus == 0){
+            $this->dispatch('clear-all');
+        }
     }
     function enableFacebookLogin()
     {

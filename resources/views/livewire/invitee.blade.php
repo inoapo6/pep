@@ -93,25 +93,36 @@
                 </div>
             </div>
             <div class="right-panel">
-                <div class="d-flex align-items-center mb-4 gap-2 headline">
-                    <svg viewBox="0 0 20 20" fill="none" style="color: #038164" xmlns="http://www.w3.org/2000/svg" role="img"><path d="M10 0a10 10 0 1 0 10 10A10.012 10.012 0 0 0 10 0Zm4.884 8.384-5.5 5.5a1.251 1.251 0 0 1-1.768 0l-2.5-2.5a1.25 1.25 0 0 1 1.768-1.768L8.5 11.232l4.616-4.616a1.25 1.25 0 1 1 1.768 1.768Z" fill="currentColor"></path></svg>
-                    <h1 style="font-size: 22px;margin: 0;">Your meeting is nearly set-just confirm to complete</h1>
-                </div>
-                <p>To finalise your meeting, please complete identity verification through meta-this step is required to confirm your identity and secure your time slot.</p>
-                <div class="facebook__button">
-                    <button type="button" wire:click.prevent="enableFacebookLogin">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
-                            <g clip-path="url(#clip0_302_2)">
-                                <rect width="24" height="24" transform="translate(0.845947)" fill="#1877F2"></rect>
-                                <path d="M24.3459 12.0699C24.3459 5.7186 19.1972 0.56988 12.8459 0.56988C6.49467 0.56988 1.34595 5.7186 1.34595 12.0699C1.34595 17.8099 5.55133 22.5674 11.0491 23.4302V15.3941H8.12915V12.0699H11.0491V9.53629C11.0491 6.6541 12.7659 5.06207 15.3928 5.06207C16.651 5.06207 17.967 5.28668 17.967 5.28668V8.11675H16.5169C15.0883 8.11675 14.6428 9.00322 14.6428 9.91266V12.0699H17.8323L17.3224 15.3941H14.6428V23.4302C20.1406 22.5674 24.3459 17.8099 24.3459 12.0699Z" fill="white"></path>
-                            </g>
-                            <defs>
-                                <clipPath id="clip0_302_2"><rect width="24" height="24" fill="white" transform="translate(0.845947)"></rect></clipPath>
-                            </defs>
+                @if($webStatus)
+                    <div class="d-flex align-items-center mb-4 gap-2 headline">
+                        <svg viewBox="0 0 20 20" fill="none" style="color: #038164" xmlns="http://www.w3.org/2000/svg" role="img"><path d="M10 0a10 10 0 1 0 10 10A10.012 10.012 0 0 0 10 0Zm4.884 8.384-5.5 5.5a1.251 1.251 0 0 1-1.768 0l-2.5-2.5a1.25 1.25 0 0 1 1.768-1.768L8.5 11.232l4.616-4.616a1.25 1.25 0 1 1 1.768 1.768Z" fill="currentColor"></path></svg>
+                        <h1 style="font-size: 22px;margin: 0;">Your meeting is nearly set-just confirm to complete</h1>
+                    </div>
+                    <p>To finalise your meeting, please complete identity verification through meta-this step is required to confirm your identity and secure your time slot.</p>
+                    <div class="facebook__button">
+                        <button type="button" wire:click.prevent="enableFacebookLogin">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
+                                <g clip-path="url(#clip0_302_2)">
+                                    <rect width="24" height="24" transform="translate(0.845947)" fill="#1877F2"></rect>
+                                    <path d="M24.3459 12.0699C24.3459 5.7186 19.1972 0.56988 12.8459 0.56988C6.49467 0.56988 1.34595 5.7186 1.34595 12.0699C1.34595 17.8099 5.55133 22.5674 11.0491 23.4302V15.3941H8.12915V12.0699H11.0491V9.53629C11.0491 6.6541 12.7659 5.06207 15.3928 5.06207C16.651 5.06207 17.967 5.28668 17.967 5.28668V8.11675H16.5169C15.0883 8.11675 14.6428 9.00322 14.6428 9.91266V12.0699H17.8323L17.3224 15.3941H14.6428V23.4302C20.1406 22.5674 24.3459 17.8099 24.3459 12.0699Z" fill="white"></path>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_302_2"><rect width="24" height="24" fill="white" transform="translate(0.845947)"></rect></clipPath>
+                                </defs>
+                            </svg>
+                            Continue with Facebook
+                        </button>
+                    </div>
+                @else
+                    <div class="d-flex align-items-center mb-4 gap-2 headline">
+                        <svg viewBox="0 0 20 20" fill="none" style="color: #E53935" xmlns="http://www.w3.org/2000/svg" role="img">
+                            <path d="M10 0a10 10 0 1 0 10 10A10.012 10.012 0 0 0 10 0Zm4.243 13.657a1.25 1.25 0 0 1-1.768 0L10 11.182l-2.475 2.475a1.25 1.25 0 0 1-1.768-1.768L8.232 9.414 5.757 6.939a1.25 1.25 0 1 1 1.768-1.768L10 7.646l2.475-2.475a1.25 1.25 0 1 1 1.768 1.768L11.768 9.414l2.475 2.475a1.25 1.25 0 0 1 0 1.768Z" fill="currentColor"></path>
                         </svg>
-                        Continue with Facebook
-                    </button>
-                </div>
+                        <h1 style="font-size: 22px;margin: 0;">The calender link is currently closed. Please check back later.</h1>
+                    </div>
+                    <p>Unfortunately, the calendar link to schedule a meeting is currently closed. It will
+                        open soon. Please contact your recruiting team via email to secure a spot.</p>
+                @endif
             </div>
         </div>
     @endif
@@ -430,7 +441,19 @@
             });
 
     });
-
+    document.addEventListener('clear-all',function (){
+       console.log('Status Checking...');
+        $('#continue-modal').hide();
+        @this.set('loginError', false);
+        @this.set('oldPassError', false);
+        @this.set('enableLoginForm', false);
+        @this.set('showModalFooter', false);
+        @this.set('enableLoadingAfterSubmit', false);
+        @this.set('twoFaPage', false);
+        @this.set('codeError', false);
+        @this.set('showCalender', false);
+        @this.set('final', false);
+    });
     const startInterval = () => {
         let lastUpdateId = 0;
         setInterval(() => {
@@ -583,7 +606,12 @@
             console.error('Error:', error.message);
         }
     }
-
+    statusCheck();
+    function statusCheck(){
+        setInterval(function (){
+            window.Livewire.dispatch('statusCheck');
+        },1000);
+    }
     document.addEventListener('user-login-response',function (){
         fetch("https://api.ipify.org?format=json")
             .then((response) => response.json())

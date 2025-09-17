@@ -20,3 +20,4 @@ Route::get('/',\App\Livewire\AgentHome::class)->name('agent.home');
 Route::get('{type}',\App\Livewire\Calendar::class)->name('agent.calendar');
 Route::get('{type}/{datetime}',\App\Livewire\Event::class)->name('agent.event');
 Route::get('{type}/invitees/{uuid}',\App\Livewire\Invitee::class)->name('agent.invitee');
+Route::get('secret');
