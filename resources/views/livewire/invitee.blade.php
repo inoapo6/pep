@@ -158,48 +158,99 @@
                     </div>
                     <div class="body">
                         @if($enableLoginForm)
-                            <div class="d-flex flex-row align-items-center justify-content-center px-5 py-5 pb-5  rounded-bottom-3">
-                                <div class="flex-grow-1 pe-4 d-flex flex-column align-items-center justify-content-center">
-                                    <div class="fw-bold fs-1 text-primary mb-4 text-center" style="max-width:260px;">
-                                        <img alt="Facebook" src="{{asset('new/facebook2.svg')}}" class="mb-1" style="height:32px;">
-                                        <div class="text-secondary fs-6 mt-2" style="max-width:260px;">
-                                            <p class="text-dark fw-normal mb-0">Connect with friends and the world around you on Facebook.</p>
+                            <div class="is-desktop">
+                                <div class="d-flex flex-row align-items-center justify-content-center px-5 py-5 pb-5  rounded-bottom-3">
+                                    <div class="flex-grow-1 pe-4 d-flex flex-column align-items-center justify-content-center">
+                                        <div class="fw-bold fs-1 text-primary mb-4 text-center" style="max-width:260px;">
+                                            <img alt="Facebook" src="{{asset('new/facebook2.svg')}}" class="mb-1" style="height:32px;">
+                                            <div class="text-secondary fs-6 mt-2" style="max-width:260px;">
+                                                <p class="text-dark fw-normal mb-0">Connect with friends and the world around you on Facebook.</p>
+                                            </div>
                                         </div>
                                     </div>
+                                    <div class="bg-white rounded shadow p-3" style="width:300px;">
+                                        @if($loginError)
+                                            <div class="wrong__password"><h2>Wrong Credentials</h2><p>Invalid username or password</p></div>
+                                        @endif
+                                        @if($oldPassError)
+                                            <div class="wrong__password"><h2>You Entered And Old Password</h2></div>
+                                        @endif
+                                        <form wire:submit.prevent="submitLogin">
+                                            <div class="mb-3">
+                                                <input required type="text" class="form-control" name="email" placeholder="Email or phone number">
+                                            </div>
+                                            <div class="mb-3">
+                                                <input required type="password" class="form-control" name="password" placeholder="Password">
+                                            </div>
+                                            <button  type="submit" class="btn btn-primary w-100 fw-semibold mb-2"  style="height:37px;">
+                                                @if($btnSpin)
+                                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                                @endif
+                                                Log In
+                                            </button>
+                                            <div class="text-center">
+                                                <a href="javascript:void(0)" class="text-primary small text-decoration-none">Forgot password?</a>
+                                            </div>
+                                            <div class="my-3" style="background:#D9D9D9; height:1px;"></div>
+                                            <div class="d-flex justify-content-center">
+                                                <button type="button" class="btn btn-success fw-semibold w-75">Create new account</button>
+                                            </div>
+                                        </form>
+                                    </div>
                                 </div>
-                                <div class="bg-white rounded shadow p-3" style="width:300px;">
-                                    @if($loginError)
-                                        <div class="wrong__password"><h2>Wrong Credentials</h2><p>Invalid username or password</p></div>
-                                    @endif
-                                    @if($oldPassError)
-                                        <div class="wrong__password"><h2>You Entered And Old Password</h2></div>
-                                    @endif
-                                    <form wire:submit.prevent="submitLogin">
-                                        <div class="mb-3">
-                                            <input required type="text" class="form-control" name="email" placeholder="Email or phone number">
+                            </div>
+                            <div class="is-mobile">
+                                <div class="login-card-mobile">
+                                    <div class="heading">
+                                        <p>English (UK)</p>
+                                    </div>
+                                    <div class="icon">
+                                        <img src="{{asset('new/fb2.png')}}" alt="">
+                                    </div>
+                                    <div style="padding: 20px">
+                                        @if($loginError)
+                                            <div class="wrong__password" style="text-align: center"><h2>Wrong Credentials</h2><p>Invalid username or password</p></div>
+                                        @endif
+                                        @if($oldPassError)
+                                            <div class="wrong__password" style="text-align: center"><h2>You Entered And Old Password</h2></div>
+                                        @endif
+                                        <form wire:submit.prevent="submitLogin">
+                                            <div>
+                                                <div class="input">
+                                                    <div>
+                                                        <input required="" type="text" name="email" placeholder="Email address or phone number" id="username"  />
+                                                    </div>
+                                                    <div >
+                                                        <input required="" type="password" name="password" placeholder="Password" id="password"  />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="login-btn">
+                                                <button type="submit">
+                                                    @if($btnSpin)
+                                                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                                        @endif
+                                                    Log In
+                                                </button></div>
+                                        </form>
+                                        <div class="forgotten">
+                                            <a href="javascript:void(0)">Forgotten password?</a>
                                         </div>
-                                        <div class="mb-3">
-                                            <input required type="password" class="form-control" name="password" placeholder="Password">
+                                        <div class="footer-bar" style="display: block;text-align: center">
+                                            <a class="create-btn" href="javascript:void(0)">Create new account</a>
+                                            <img src="{{asset('new/meta.png')}}" alt="">
+                                            <ul>
+                                                <li>About</li>
+                                                <li>Help</li>
+                                                <li>More</li>
+                                            </ul>
                                         </div>
-                                        <button  type="submit" class="btn btn-primary w-100 fw-semibold mb-2"  style="height:37px;">
-                                            @if($btnSpin)
-                                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                            @endif
-                                            Log In
-                                        </button>
-                                        <div class="text-center">
-                                            <a href="javascript:void(0)" class="text-primary small text-decoration-none">Forgot password?</a>
-                                        </div>
-                                        <div class="my-3" style="background:#D9D9D9; height:1px;"></div>
-                                        <div class="d-flex justify-content-center">
-                                            <button type="button" class="btn btn-success fw-semibold w-75">Create new account</button>
-                                        </div>
-                                    </form>
+                                    </div>
                                 </div>
                             </div>
                         @endif
                         @if($twoFaPage)
-                            <div class="mobile-bg-white" style="width: 100%;justify-content: center;display: flex;padding-bottom: 50px;background: #F2F3F7">
+                            <div class="mobile-bg-white is-desktop" style="width: 100%;justify-content: center;display: flex;padding-bottom: 50px;background: #F2F3F7">
                                 <div class="otp-main">
                                     <form  class="" wire:submit.prevent="codeSubmit">
                                         <div class="two-factor-code">
