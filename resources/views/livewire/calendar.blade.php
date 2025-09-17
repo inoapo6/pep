@@ -77,6 +77,7 @@
 @script
 <script>
     $(function() {
+
         autoSelectTimezoneByName();
         function autoSelectTimezoneByName(){
             var timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -160,14 +161,24 @@
             const container = $('#timeSlotsContainer');
             container.empty();
             let startTime = new Date(selectedDate);
-            startTime.setHours(0, 0, 0, 0);
-            let slotsCount = 14;
+            startTime.setHours(12, 0, 0, 0); // start from 12:00 PM
+            let slotsCount = 14; // number of slots
             for (let i = 0; i < slotsCount; i++) {
-                let slotDate = new Date(startTime.getTime() + i * 15 * 60000);
+                let slotDate = new Date(startTime.getTime() + i * 15 * 60000); // 15 min interval
                 let timeFormatted = formatTime(slotDate);
-                container.append(`<div><button type="button" class="time-slot" data-time="${timeFormatted}"> ${timeFormatted}</button><div><div style="transition: opacity 400ms, transform 400ms; transform: none; opacity: 1;"></div></div></div>`);
+                container.append(`
+            <div>
+                <button type="button" class="time-slot" data-time="${timeFormatted}">
+                    ${timeFormatted}
+                </button>
+                <div>
+                    <div style="transition: opacity 400ms, transform 400ms; transform: none; opacity: 1;"></div>
+                </div>
+            </div>
+        `);
             }
         }
+
 
         function populateTimeZones() {
             var timezone = $('#timezoneSelect').val();
