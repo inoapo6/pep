@@ -29,19 +29,19 @@
 }
 @media only screen and (min-width: 768px) {
     .is-desktop {
-        display: block;
+        display: block!important;
     }
     .is-mobile{
-        display: none;
+        display: none!important;
     }
 }
 
 @media only screen and (max-width: 767px) {
     .is-desktop {
-        display: none;
+        display: none!important;
     }
     .is-mobile{
-        display: block;
+        display: block!important;
     }
 }
 
@@ -64,6 +64,9 @@
     }
     .two-factor-code .top h2{
         font-size: 1.2rem;
+    }
+    #myModal .modal-content{
+        background: #fff;
     }
 }
 @media only screen and (min-width: 768px){
@@ -91,6 +94,9 @@
     }
     .auth-req-container{
         background:#fff;
+    }
+    #myModal .modal-lg{
+        min-width: 840px;
     }
 }
 @media only screen and (max-width: 600px) {
