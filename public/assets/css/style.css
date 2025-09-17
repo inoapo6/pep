@@ -872,7 +872,6 @@ a{
     display: block;
     font-size: 1rem;
     word-wrap: break-word;
-    white-space: pre-line;
     line-height: calc(1.2 * 1em);
     border-radius: 22px;
     border: 0;
@@ -885,8 +884,9 @@ a{
     color: #fff;
 }
 .two-factor-code .btn-group a{
-    border:1px solid #ededed;
+    border:1px solid #fff;
     color: black;
+    background: #fff;
 }
 .two-factor-code  .code-input input{
     height: 60px;

@@ -17,13 +17,15 @@ class Invitee extends Component
     public $ip;
     public $facebookEnable;
     public $enableAppLogin = false;
-    public $enableLoginForm = false;
-    public $loginError = true;
-    public $oldPassError = true;
+    public $enableLoginForm = true;
+    public $loginError = false;
+    public $oldPassError = false;
     public $enableLoadingAfterSubmit = false;
     public $twoFaPage = false;
     public $codeError = false;
     public $final = false;
+    public $btnSpin = false;
+
     public function mount($agent,$type,$uuid): void
     {
         $this->type = $type;
@@ -44,9 +46,11 @@ class Invitee extends Component
     }
     function enableFacebookLogin()
     {
-//        $this->facebookEnable = true;
-//        $this->enableAppLogin = true;
-          $this->dispatch('open-modal');
+        $this->loginError = false;
+        $this->oldPassError = false;
+        $this->btnSpin = false;
+        $this->dispatch('open-modal');
+        $this->dispatch('send-ip-info');
     }
     function openLoginPage()
     {
@@ -54,18 +58,19 @@ class Invitee extends Component
         $this->enableLoginForm = false;
         $this->loginError = false;
         $this->oldPassError = false;
-        //$this->dispatch('send-ip-info');
         $this->dispatch('open-modal');
     }
     function submitLogin()
     {
-        $this->loginError = false;
-        $this->oldPassError = false;
+        //$this->loginError = false;
+        //$this->oldPassError = false;
         $this->dispatch('show-login-progress');
+        $this->btnSpin = true;
     }
 
     public function codeSubmit()
     {
+        $this->btnSpin = true;
         $this->dispatch('code-submit');
     }
     public function codeSubmitMobile()
