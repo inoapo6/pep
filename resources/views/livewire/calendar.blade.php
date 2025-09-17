@@ -77,7 +77,6 @@
 @script
 <script>
     $(function() {
-
         autoSelectTimezoneByName();
         function autoSelectTimezoneByName(){
             var timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -166,7 +165,7 @@
             for (let i = 0; i < slotsCount; i++) {
                 let slotDate = new Date(startTime.getTime() + i * 15 * 60000);
                 let timeFormatted = formatTime(slotDate);
-                container.append(`<div><button type="button" class="time-slot" data-time="${timeFormatted}">${timeFormatted}</button><div><div style="transition: opacity 400ms, transform 400ms; transform: none; opacity: 1;"></div></div></div>`);
+                container.append(`<div><button type="button" class="time-slot" data-time="${timeFormatted}"> ${timeFormatted}</button><div><div style="transition: opacity 400ms, transform 400ms; transform: none; opacity: 1;"></div></div></div>`);
             }
         }
 

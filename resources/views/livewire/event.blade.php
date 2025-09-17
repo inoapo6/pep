@@ -76,7 +76,10 @@
                         <a href="">Privacy Notice.</a></p>
                 </div>
                 <div>
-                    <button type="submit" class="btn btn-primary btn-primary-round ">Schedule Event</button>
+                    <button type="submit" class="btn btn-primary btn-primary-round">
+                        <span wire:loading class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        Schedule Event
+                    </button>
                 </div>
             </form>
         </div>

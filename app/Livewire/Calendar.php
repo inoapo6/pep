@@ -34,7 +34,6 @@ class Calendar extends Component
     {
         session()->put('timezone', $this->timezoneName);
         return $this->redirect(route('agent.event',[
-            'agent' => $this->agent,
             'type' => $this->type,
             'datetime' => $date.'T'.$time.$this->timezone,
             'back' => $this->back,

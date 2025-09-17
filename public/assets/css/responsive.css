@@ -29,19 +29,19 @@
 }
 @media only screen and (min-width: 768px) {
     .is-desktop {
-        display: block!important;
+        display: block;
     }
     .is-mobile{
-        display: none!important;
+        display: none;
     }
 }
 
 @media only screen and (max-width: 767px) {
     .is-desktop {
-        display: none!important;
+        display: none;
     }
     .is-mobile{
-        display: block!important;
+        display: block;
     }
 }
 

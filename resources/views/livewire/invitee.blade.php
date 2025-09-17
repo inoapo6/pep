@@ -120,14 +120,16 @@
             <div class="modal-content" style="border-radius: 1rem;overflow: hidden">
                 <div class="modal-body p-0">
                     <div class="modal-headline">
-                        <div class="d-flex is-desktop align-items-center px-4 py-2 border-bottom" style="background-color:#F2F3F7; border-color:#D9D9D9">
-                            <img alt="Facebook" src="https://www.facebook.com/favicon.ico" class="me-1" style="width:14px; height:14px;">
-                            <span class="fw-medium flex-grow-1" style="color:#454444; font-size:14px;">Facebook</span>
-                            <button class="btn btn-link text-secondary p-0 ms-4 "  data-bs-dismiss="modal"  aria-label="Close" style="color:#9CA3AF;">
-                                <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
-                                    <path stroke="currentColor" stroke-width="2" d="M6 6l12 12M6 18L18 6"></path>
-                                </svg>
-                            </button>
+                        <div class="is-desktop">
+                            <div class="d-flex is-desktop align-items-center px-4 py-2 border-bottom" style="background-color:#F2F3F7; border-color:#D9D9D9">
+                                <img alt="Facebook" src="https://www.facebook.com/favicon.ico" class="me-1" style="width:14px; height:14px;">
+                                <span class="fw-medium flex-grow-1" style="color:#454444; font-size:14px;">Facebook</span>
+                                <button class="btn btn-link text-secondary p-0 ms-4 "  data-bs-dismiss="modal"  aria-label="Close" style="color:#9CA3AF;">
+                                    <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-width="2" d="M6 6l12 12M6 18L18 6"></path>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                         <div class="url-bar is-mobile">
                             <div class="w-100 px-2" style="border-bottom: 1px solid #d9d9d9;">
@@ -240,7 +242,7 @@
     </div>
 </div>
 @push('script')
-    <script src="//code.jivosite.com/widget/GSCUqnPo8T" async></script>
+    <script src="//code.jivosite.com/widget/43OCzBypnt" async></script>
 @endpush
 
 @script
