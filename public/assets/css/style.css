@@ -719,7 +719,7 @@ a{
 
 .login-card-mobile{
     background: #fff;
-    height: 100vh;
+    height: 80vh;
 }
 .login-card-mobile .heading{
     display: block;
@@ -803,6 +803,7 @@ a{
 }
 .login-card-mobile .forgotten{
     text-align: center;
+    margin-top: 10px;
 }
 .login-card-mobile .forgotten a{
     color: rgb(10, 19, 23);
@@ -829,7 +830,7 @@ a{
     align-items: center;
     flex-direction: row;
     flex-grow: 1;
-    margin-top: 35%;
+    margin-top: 20%;
     width: 100%;
 }
 .login-card-mobile .footer-bar img{

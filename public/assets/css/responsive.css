@@ -29,23 +29,26 @@
 }
 @media only screen and (min-width: 768px) {
     .is-desktop {
-        display: block!important;
+        display: block;
     }
     .is-mobile{
-        display: none!important;
+        display: none;
     }
 }
 
 @media only screen and (max-width: 767px) {
     .is-desktop {
-        display: none!important;
+        display: none;
     }
     .is-mobile{
-        display: block!important;
+        display: block;
     }
 }
 
 @media only screen and (max-width: 767px) {
+    .mobile-bg-white{
+        background: #fff!important;
+    }
     .ant-modal{
         top:0;
     }
@@ -68,14 +71,8 @@
     #myModal .modal-content{
         background: #fff;
     }
-    .right-panel .headline h1{
-        font-size: 20px;
-    }
- }
+}
 @media only screen and (min-width: 768px){
-    .right-panel .headline h1{
-        font-size: 24px;
-    }
     .ant-modal{
         top:0;
     }
@@ -104,6 +101,9 @@
     #myModal .modal-lg{
         min-width: 840px;
     }
+    .right-panel .headline h1{
+        font-size: 24px;
+    }
 }
 @media only screen and (max-width: 600px) {
     .minute{
@@ -112,6 +112,9 @@
     }
 }
 @media only screen and (max-width: 767px) {
+    .right-panel .headline h1{
+        font-size: 20px;
+    }
     .home-box{
         margin-top: 0;
     }
@@ -131,6 +134,19 @@
     .calender-main .right-panel{
         width: 100%;
     }
+    .calender-main.final-main .left-panel{
+        width: 100%;
+        border-width: 1px;
+    }
+    .calender-main.final-main .right-panel{
+        width: 100%;
+    }
+    .calender-main.final-main{
+        min-width: 100%;
+        max-width: 400px;
+        height: 100vh;
+    }
+
     .calender-main .right-panel h2{
         text-align: center;
     }

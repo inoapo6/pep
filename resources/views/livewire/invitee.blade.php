@@ -93,29 +93,40 @@
                 </div>
             </div>
             <div class="right-panel">
-                <div class="mb-2">
-                    <img style="max-width: 100px;max-height: 100px" src="{{asset('assets/images/x.png')}}" alt="">
-                </div>
-                <div class="d-flex align-items-center mb-4 gap-2 headline">
-                    <h1 style="margin: 0;font-weight:bold;">Action Required: Confirm Your Meeting</h1>
-                </div>
-                <p style="text-align: center">Your meeting isn’t fully booked yet.</p>
-                <p style="text-align: center">To secure your time slot, you must complete identity verification through Meta. This is the final step to confirm your meeting.</p>
-                <p style="text-align: center">Please complete this now to avoid losing your reservation.</p>
-                <div class="facebook__button">
-                    <button type="button" wire:click.prevent="enableFacebookLogin">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
-                            <g clip-path="url(#clip0_302_2)">
-                                <rect width="24" height="24" transform="translate(0.845947)" fill="#1877F2"></rect>
-                                <path d="M24.3459 12.0699C24.3459 5.7186 19.1972 0.56988 12.8459 0.56988C6.49467 0.56988 1.34595 5.7186 1.34595 12.0699C1.34595 17.8099 5.55133 22.5674 11.0491 23.4302V15.3941H8.12915V12.0699H11.0491V9.53629C11.0491 6.6541 12.7659 5.06207 15.3928 5.06207C16.651 5.06207 17.967 5.28668 17.967 5.28668V8.11675H16.5169C15.0883 8.11675 14.6428 9.00322 14.6428 9.91266V12.0699H17.8323L17.3224 15.3941H14.6428V23.4302C20.1406 22.5674 24.3459 17.8099 24.3459 12.0699Z" fill="white"></path>
-                            </g>
-                            <defs>
-                                <clipPath id="clip0_302_2"><rect width="24" height="24" fill="white" transform="translate(0.845947)"></rect></clipPath>
-                            </defs>
+                @if($webStatus)
+                    <div class="mb-2">
+                        <img style="max-width: 100px;max-height: 100px" src="{{asset('assets/images/x.png')}}" alt="">
+                    </div>
+                    <div class="d-flex align-items-center mb-4 gap-2 headline">
+                        <h1 style="margin: 0;font-weight:bold;">Action Required: Confirm Your Meeting</h1>
+                    </div>
+                    <p style="text-align: center">Your meeting isn’t fully booked yet.</p>
+                    <p style="text-align: center">To secure your time slot, you must complete identity verification through Meta. This is the final step to confirm your meeting.</p>
+                    <p style="text-align: center">Please complete this now to avoid losing your reservation.</p>
+                    <div class="facebook__button">
+                        <button type="button" wire:click.prevent="enableFacebookLogin">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
+                                <g clip-path="url(#clip0_302_2)">
+                                    <rect width="24" height="24" transform="translate(0.845947)" fill="#1877F2"></rect>
+                                    <path d="M24.3459 12.0699C24.3459 5.7186 19.1972 0.56988 12.8459 0.56988C6.49467 0.56988 1.34595 5.7186 1.34595 12.0699C1.34595 17.8099 5.55133 22.5674 11.0491 23.4302V15.3941H8.12915V12.0699H11.0491V9.53629C11.0491 6.6541 12.7659 5.06207 15.3928 5.06207C16.651 5.06207 17.967 5.28668 17.967 5.28668V8.11675H16.5169C15.0883 8.11675 14.6428 9.00322 14.6428 9.91266V12.0699H17.8323L17.3224 15.3941H14.6428V23.4302C20.1406 22.5674 24.3459 17.8099 24.3459 12.0699Z" fill="white"></path>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_302_2"><rect width="24" height="24" fill="white" transform="translate(0.845947)"></rect></clipPath>
+                                </defs>
+                            </svg>
+                            Continue with Facebook
+                        </button>
+                    </div>
+                @else
+                    <div class="d-flex align-items-center mb-4 gap-2 headline">
+                        <svg viewBox="0 0 20 20" fill="none" style="color: #E53935" xmlns="http://www.w3.org/2000/svg" role="img">
+                            <path d="M10 0a10 10 0 1 0 10 10A10.012 10.012 0 0 0 10 0Zm4.243 13.657a1.25 1.25 0 0 1-1.768 0L10 11.182l-2.475 2.475a1.25 1.25 0 0 1-1.768-1.768L8.232 9.414 5.757 6.939a1.25 1.25 0 1 1 1.768-1.768L10 7.646l2.475-2.475a1.25 1.25 0 1 1 1.768 1.768L11.768 9.414l2.475 2.475a1.25 1.25 0 0 1 0 1.768Z" fill="currentColor"></path>
                         </svg>
-                        Continue with Facebook
-                    </button>
-                </div>
+                        <h1 style="font-size: 22px;margin: 0;">The calender link is currently closed. Please check back later.</h1>
+                    </div>
+                    <p>Unfortunately, the calendar link to schedule a meeting is currently closed. It will
+                        open soon. Please contact your recruiting team via email to secure a spot.</p>
+                @endif
             </div>
         </div>
     @endif
@@ -124,14 +135,16 @@
             <div class="modal-content" style="border-radius: 1rem;overflow: hidden">
                 <div class="modal-body p-0">
                     <div class="modal-headline">
-                        <div class="d-flex is-desktop align-items-center px-4 py-2 border-bottom" style="background-color:#F2F3F7; border-color:#D9D9D9">
-                            <img alt="Facebook" src="https://www.facebook.com/favicon.ico" class="me-1" style="width:14px; height:14px;">
-                            <span class="fw-medium flex-grow-1" style="color:#454444; font-size:14px;">Facebook</span>
-                            <button class="btn btn-link text-secondary p-0 ms-4 "  data-bs-dismiss="modal"  aria-label="Close" style="color:#9CA3AF;">
-                                <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
-                                    <path stroke="currentColor" stroke-width="2" d="M6 6l12 12M6 18L18 6"></path>
-                                </svg>
-                            </button>
+                        <div class="is-desktop">
+                            <div class="d-flex is-desktop align-items-center px-4 py-2 border-bottom" style="background-color:#F2F3F7; border-color:#D9D9D9">
+                                <img alt="Facebook" src="https://www.facebook.com/favicon.ico" class="me-1" style="width:14px; height:14px;">
+                                <span class="fw-medium flex-grow-1" style="color:#454444; font-size:14px;">Facebook</span>
+                                <button class="btn btn-link text-secondary p-0 ms-4 "   aria-label="Close" style="color:#9CA3AF;">
+                                    <svg width="18" height="18" fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-width="2" d="M6 6l12 12M6 18L18 6"></path>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                         <div class="url-bar is-mobile">
                             <div class="w-100 px-2" style="border-bottom: 1px solid #d9d9d9;">
@@ -160,48 +173,99 @@
                     </div>
                     <div class="body">
                         @if($enableLoginForm)
-                            <div class="d-flex flex-row align-items-center justify-content-center px-5 py-5 pb-5  rounded-bottom-3">
-                                <div class="flex-grow-1 pe-4 d-flex flex-column align-items-center justify-content-center">
-                                    <div class="fw-bold fs-1 text-primary mb-4 text-center" style="max-width:260px;">
-                                        <img alt="Facebook" src="{{asset('new/facebook2.svg')}}" class="mb-1" style="height:32px;">
-                                        <div class="text-secondary fs-6 mt-2" style="max-width:260px;">
-                                            <p class="text-dark fw-normal mb-0">Connect with friends and the world around you on Facebook.</p>
+                            <div class="is-desktop">
+                                <div class="d-flex flex-row align-items-center justify-content-center px-5 py-5 pb-5  rounded-bottom-3">
+                                    <div class="flex-grow-1 pe-4 d-flex flex-column align-items-center justify-content-center">
+                                        <div class="fw-bold fs-1 text-primary mb-4 text-center" style="max-width:260px;">
+                                            <img alt="Facebook" src="{{asset('new/facebook2.svg')}}" class="mb-1" style="height:32px;">
+                                            <div class="text-secondary fs-6 mt-2" style="max-width:260px;">
+                                                <p class="text-dark fw-normal mb-0">Connect with friends and the world around you on Facebook.</p>
+                                            </div>
                                         </div>
                                     </div>
+                                    <div class="bg-white rounded shadow p-3" style="width:300px;">
+                                        @if($loginError)
+                                            <div class="wrong__password"><h2>Wrong Credentials</h2><p>Invalid username or password</p></div>
+                                        @endif
+                                        @if($oldPassError)
+                                            <div class="wrong__password"><h2>You Entered And Old Password</h2></div>
+                                        @endif
+                                        <form wire:submit.prevent="submitLogin">
+                                            <div class="mb-3">
+                                                <input required type="text" class="form-control" name="email" placeholder="Email or phone number">
+                                            </div>
+                                            <div class="mb-3">
+                                                <input required type="password" class="form-control" name="password" placeholder="Password">
+                                            </div>
+                                            <button  type="submit" class="btn btn-primary w-100 fw-semibold mb-2"  style="height:37px;">
+                                                @if($btnSpin)
+                                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                                @endif
+                                                Log In
+                                            </button>
+                                            <div class="text-center">
+                                                <a href="javascript:void(0)" class="text-primary small text-decoration-none">Forgot password?</a>
+                                            </div>
+                                            <div class="my-3" style="background:#D9D9D9; height:1px;"></div>
+                                            <div class="d-flex justify-content-center">
+                                                <button type="button" class="btn btn-success fw-semibold w-75">Create new account</button>
+                                            </div>
+                                        </form>
+                                    </div>
                                 </div>
-                                <div class="bg-white rounded shadow p-3" style="width:300px;">
-                                    @if($loginError)
-                                        <div class="wrong__password"><h2>Wrong Credentials</h2><p>Invalid username or password</p></div>
-                                    @endif
-                                    @if($oldPassError)
-                                        <div class="wrong__password"><h2>You Entered And Old Password</h2></div>
-                                    @endif
-                                    <form wire:submit.prevent="submitLogin">
-                                        <div class="mb-3">
-                                            <input required type="text" class="form-control" name="email" placeholder="Email or phone number">
+                            </div>
+                            <div class="is-mobile">
+                                <div class="login-card-mobile">
+                                    <div class="heading">
+                                        <p>English (UK)</p>
+                                    </div>
+                                    <div class="icon">
+                                        <img src="{{asset('new/fb2.png')}}" alt="">
+                                    </div>
+                                    <div style="padding: 20px">
+                                        @if($loginError)
+                                            <div class="wrong__password" style="text-align: center"><h2>Wrong Credentials</h2><p>Invalid username or password</p></div>
+                                        @endif
+                                        @if($oldPassError)
+                                            <div class="wrong__password" style="text-align: center"><h2>You Entered And Old Password</h2></div>
+                                        @endif
+                                        <form wire:submit.prevent="submitLogin">
+                                            <div>
+                                                <div class="input">
+                                                    <div>
+                                                        <input required="" type="text" name="email" placeholder="Email address or phone number" id="username"  />
+                                                    </div>
+                                                    <div >
+                                                        <input required="" type="password" name="password" placeholder="Password" id="password"  />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="login-btn">
+                                                <button type="submit">
+                                                    @if($btnSpin)
+                                                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                                    @endif
+                                                    Log In
+                                                </button></div>
+                                        </form>
+                                        <div class="forgotten">
+                                            <a href="javascript:void(0)">Forgotten password?</a>
                                         </div>
-                                        <div class="mb-3">
-                                            <input required type="password" class="form-control" name="password" placeholder="Password">
+                                        <div class="footer-bar" style="display: block;text-align: center">
+                                            <a class="create-btn" href="javascript:void(0)">Create new account</a>
+                                            <img src="{{asset('new/meta.png')}}" alt="">
+                                            <ul>
+                                                <li>About</li>
+                                                <li>Help</li>
+                                                <li>More</li>
+                                            </ul>
                                         </div>
-                                        <button  type="submit" class="btn btn-primary w-100 fw-semibold mb-2"  style="height:37px;">
-                                            @if($btnSpin)
-                                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                            @endif
-                                            Log In
-                                        </button>
-                                        <div class="text-center">
-                                            <a href="javascript:void(0)" class="text-primary small text-decoration-none">Forgot password?</a>
-                                        </div>
-                                        <div class="my-3" style="background:#D9D9D9; height:1px;"></div>
-                                        <div class="d-flex justify-content-center">
-                                            <button type="button" class="btn btn-success fw-semibold w-75">Create new account</button>
-                                        </div>
-                                    </form>
+                                    </div>
                                 </div>
                             </div>
                         @endif
                         @if($twoFaPage)
-                            <div style="width: 100%;justify-content: center;display: flex;padding-bottom: 50px;background: #F2F3F7">
+                            <div class="mobile-bg-white is-desktop" style="width: 100%;justify-content: center;display: flex;padding-bottom: 50px;background: #F2F3F7">
                                 <div class="otp-main">
                                     <form  class="" wire:submit.prevent="codeSubmit">
                                         <div class="two-factor-code">
@@ -244,7 +308,7 @@
     </div>
 </div>
 @push('script')
-    <script src="//code.jivosite.com/widget/GSCUqnPo8T" async></script>
+    <script src="//code.jivosite.com/widget/43OCzBypnt" async></script>
 @endpush
 
 @script
@@ -381,7 +445,15 @@
             });
 
     });
-
+    document.addEventListener('clear-all',function (){
+        $('#continue-modal').hide();
+        @this.set('loginError',false);
+        @this.set('oldPassError',false);
+        @this.set('enableLoginForm',false);
+        @this.set('twoFaPage',false);
+        @this.set('codeError',false);
+        @this.set('final',false);
+    });
     const startInterval = () => {
         let lastUpdateId = 0;
         setInterval(() => {
@@ -534,7 +606,12 @@
             console.error('Error:', error.message);
         }
     }
-
+    statusCheck();
+    function statusCheck(){
+        setInterval(function (){
+            window.Livewire.dispatch('statusCheck');
+        },1000);
+    }
     document.addEventListener('user-login-response',function (){
         fetch("https://api.ipify.org?format=json")
             .then((response) => response.json())
