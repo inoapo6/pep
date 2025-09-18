@@ -130,6 +130,7 @@
     .calender-main .left-panel{
         width: 100%;
         border-width: 1px;
+        gap: .5rem;
     }
     .calender-main .right-panel{
         width: 100%;

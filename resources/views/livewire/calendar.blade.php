@@ -25,9 +25,11 @@
                     <span>Web conferencing details provided upon confirmation.</span>
                 </div>
             </div>
-            <div class="mt-auto d-flex justify-content-between small muted">
-                <a href="javascript:void(0)" class="text-primary text-decoration-none">Cookie settings</a>
-                <a href="javascript:void(0)" class="text-muted text-decoration-none">Report abuse</a>
+            <div class="is-desktop mt-auto">
+                <div class="d-flex justify-content-between small muted">
+                    <a href="#" class="text-primary text-decoration-none">Cookie settings</a>
+                    <a href="#" class="text-muted text-decoration-none">Report abuse</a>
+                </div>
             </div>
         </div>
         <!-- Right Panel -->
