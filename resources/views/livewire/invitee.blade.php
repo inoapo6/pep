@@ -2,12 +2,20 @@
     @if($final)
         <div class="calender-main final-main mx-auto">
             <div class="left-panel d-flex flex-column">
-                <a wire:navigate href="{{route('agent.calendar',['type' => $option->slug])}}" type="button" class="back-btn" aria-label="Back">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" class="bi bi-arrow-left" viewBox="0 0 16 16">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 8H1m0 0l6-6m-6 6l6 6" />
-                    </svg>
-                </a>
-                <div class="profile-info mt-2">
+                <div class="d-flex gap-3 align-items-center">
+                    <a wire:navigate href="{{route('agent.calendar',['type' => $option->slug])}}" type="button" class="back-btn" aria-label="Back">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 8H1m0 0l6-6m-6 6l6 6" />
+                        </svg>
+                    </a>
+                    <div>
+                        <div class="profile-info mt-2 is-mobile">
+                            <div class="small-muted">{{AGENT_INFO['name']}}</div>
+                            <h1>{{$option->name}}</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-info mt-2 is-desktop">
                     <div class="small-muted">{{AGENT_INFO['name']}}</div>
                     <h1>{{$option->name}}</h1>
                 </div>
@@ -34,9 +42,11 @@
                         <span>{{$data['timezone']}}</span>
                     </div>
                 </div>
-                <div class="mt-auto d-flex justify-content-between small muted">
-                    <a href="#" class="text-primary text-decoration-none">Cookie settings</a>
-                    <a href="#" class="text-muted text-decoration-none">Report abuse</a>
+                <div class="is-desktop mt-auto">
+                    <div class="d-flex justify-content-between small muted">
+                        <a href="#" class="text-primary text-decoration-none">Cookie settings</a>
+                        <a href="#" class="text-muted text-decoration-none">Report abuse</a>
+                    </div>
                 </div>
             </div>
             <div class="right-panel">
@@ -55,12 +65,20 @@
     @else
         <div class="calender-main complete-main mx-auto">
             <div class="left-panel d-flex flex-column">
-                <a wire:navigate href="{{route('agent.calendar',['type' => $option->slug])}}" type="button" class="back-btn" aria-label="Back">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" class="bi bi-arrow-left" viewBox="0 0 16 16">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 8H1m0 0l6-6m-6 6l6 6" />
-                    </svg>
-                </a>
-                <div class="profile-info mt-2">
+                <div class="d-flex gap-3 align-items-center">
+                    <a wire:navigate href="{{route('agent.calendar',['type' => $option->slug])}}" type="button" class="back-btn" aria-label="Back">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 8H1m0 0l6-6m-6 6l6 6" />
+                        </svg>
+                    </a>
+                    <div>
+                        <div class="profile-info mt-2 is-mobile">
+                            <div class="small-muted">{{AGENT_INFO['name']}}</div>
+                            <h1>{{$option->name}}</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-info mt-2 is-desktop">
                     <div class="small-muted">{{AGENT_INFO['name']}}</div>
                     <h1>{{$option->name}}</h1>
                 </div>

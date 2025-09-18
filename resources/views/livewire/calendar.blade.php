@@ -1,12 +1,21 @@
 <div>
     <div class="calender-main mx-auto" wire:ignore>
         <div class="left-panel d-flex flex-column">
-            <a href="{{route('agent.home')}}" type="button" class="back-btn" aria-label="Back">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" class="bi bi-arrow-left" viewBox="0 0 16 16">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 8H1m0 0l6-6m-6 6l6 6" />
-                </svg>
-            </a>
-            <div class="profile-info mt-2">
+            <div class="d-flex gap-3 align-items-center">
+                <a href="{{route('agent.home')}}" type="button" class="back-btn" aria-label="Back">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 8H1m0 0l6-6m-6 6l6 6" />
+                    </svg>
+                </a>
+                <div>
+                    <div class="profile-info mt-2 is-mobile">
+                        <div class="small-muted">{{AGENT_INFO['name']}}</div>
+                        <h1>{{$option->name}}</h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-info mt-2 is-desktop">
                 <div class="small-muted">{{AGENT_INFO['name']}}</div>
                 <h1>{{$option->name}}</h1>
             </div>
