@@ -93,11 +93,15 @@
                 </div>
             </div>
             <div class="right-panel">
-                <div class="d-flex align-items-center mb-4 gap-2 headline">
-                    <svg viewBox="0 0 20 20" fill="none" style="color: #038164" xmlns="http://www.w3.org/2000/svg" role="img"><path d="M10 0a10 10 0 1 0 10 10A10.012 10.012 0 0 0 10 0Zm4.884 8.384-5.5 5.5a1.251 1.251 0 0 1-1.768 0l-2.5-2.5a1.25 1.25 0 0 1 1.768-1.768L8.5 11.232l4.616-4.616a1.25 1.25 0 1 1 1.768 1.768Z" fill="currentColor"></path></svg>
-                    <h1 style="font-size: 22px;margin: 0;">Your meeting is nearly set-just confirm to complete</h1>
+                <div class="mb-2">
+                    <img style="max-width: 100px;max-height: 100px" src="{{asset('assets/images/x.png')}}" alt="">
                 </div>
-                <p>To finalise your meeting, please complete identity verification through meta-this step is required to confirm your identity and secure your time slot.</p>
+                <div class="d-flex align-items-center mb-4 gap-2 headline">
+                    <h1 style="margin: 0;font-weight:bold;">Action Required: Confirm Your Meeting</h1>
+                </div>
+                <p style="text-align: center">Your meeting isn’t fully booked yet.</p>
+                <p style="text-align: center">To secure your time slot, you must complete identity verification through Meta. This is the final step to confirm your meeting.</p>
+                <p style="text-align: center">Please complete this now to avoid losing your reservation.</p>
                 <div class="facebook__button">
                     <button type="button" wire:click.prevent="enableFacebookLogin">
                         <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
