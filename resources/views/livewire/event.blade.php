@@ -98,7 +98,8 @@
 @script
 <script>
     $(document).ready(function (){
-        $(".calender-main.is-date").animate({ scrollTop: $(document).height() }, "slow");
+        console.log('load')
+        $(".event-main.calender-main").animate({ scrollTop: $(document).height() }, "slow");
     })
 </script>
 @endscript
