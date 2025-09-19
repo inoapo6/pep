@@ -27,7 +27,7 @@ class Calendar extends Component
     {
         $this->month ??= Carbon::now()->format('Y-m');
         $this->type = $type;
-        $this->agent = AGENT_INFO['slug'];
+        $this->agent = getAgentSlug();
     }
 
     public function nextPage($date,$time)
@@ -43,7 +43,7 @@ class Calendar extends Component
     }
     public function render()
     {
-        if (!($this->agent === AGENT_INFO['slug'])) {
+        if (!($this->agent === getAgentSlug())) {
             abort(404);
         }
         $option = AgentOption::where('slug', $this->type)->first();

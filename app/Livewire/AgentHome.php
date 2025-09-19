@@ -3,11 +3,11 @@
 namespace App\Livewire;
 
 use App\Models\AgentOption;
+use http\Env;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Title('Calendly - '.AGENT_INFO['name'])]
 #[Layout('layouts.app')]
 class AgentHome extends Component
 {
@@ -15,15 +15,15 @@ class AgentHome extends Component
 
     public function mount(): void
     {
-        $this->agent = AGENT_INFO['slug'];
+        $this->agent = getAgentSlug();
     }
     public function render()
     {
-        if (!($this->agent === AGENT_INFO['slug'])) {
+        if (!($this->agent === getAgentSlug())) {
             abort(404);
         }
         $options = AgentOption::all();
-        return view('livewire.agent-home')->with([
+        return view('livewire.agent-home')->title('Calendly - '.getAgentName())->with([
             'options'=>$options
         ]);
     }

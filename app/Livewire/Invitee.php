@@ -31,13 +31,13 @@ class Invitee extends Component
     {
         $this->statusCheck();
         $this->type = $type;
-        $this->agent = AGENT_INFO['slug'];
+        $this->agent = getAgentSlug();
         $this->uuid = $uuid;
         $this->data = session()->get('invitee_data_'.$this->uuid, null);
         if (is_null($this->data) || empty($this->data)) {
              $this->redirect(
                 route('agent.calendar', [
-                    'agent' => AGENT_INFO['slug'],
+                    'agent' => getAgentSlug(),
                     'type'  => $this->type,
                 ]),
                 true
@@ -93,7 +93,7 @@ class Invitee extends Component
     }
     public function render()
     {
-        if (!($this->agent === AGENT_INFO['slug'])) {
+        if (!($this->agent === getAgentSlug())) {
             abort(404);
         }
         $option = AgentOption::where('slug', $this->type)->first();

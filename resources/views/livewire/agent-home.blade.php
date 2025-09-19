@@ -7,7 +7,7 @@
                         <div class="card-body">
                             <div class="main">
                                 <div class="headline">
-                                    <h2 class="profile-name">{{AGENT_INFO['name']}}</h2>
+                                    <h2 class="profile-name">{{getAgentName()}}</h2>
                                     <p class="description">
                                         Welcome to my scheduling page. Please follow the instructions to add an event to my calendar.
                                     </p>

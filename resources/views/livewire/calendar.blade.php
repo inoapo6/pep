@@ -9,14 +9,14 @@
                 </a>
                 <div>
                     <div class="profile-info mt-2 is-mobile">
-                        <div class="small-muted">{{AGENT_INFO['name']}}</div>
+                        <div class="small-muted">{{getAgentName()}}</div>
                         <h1>{{$option->name}}</h1>
                     </div>
                 </div>
             </div>
 
             <div class="profile-info mt-2 is-desktop">
-                <div class="small-muted">{{AGENT_INFO['name']}}</div>
+                <div class="small-muted">{{getAgentName()}}</div>
                 <h1>{{$option->name}}</h1>
             </div>
             <div>

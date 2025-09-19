@@ -26,7 +26,7 @@ class Event extends Component
     public function mount( $type,$datetime): void
     {
         $this->type = $type;
-        $this->agent = AGENT_INFO['slug'];
+        $this->agent = getAgentSlug();
         $this->datetime = $datetime;
         $this->timeSlotMenuString = $this->generateTimeSlotMenuString($this->datetime);
         $this->timezoneSlotMenuString = session()->get('timezone');
@@ -85,7 +85,7 @@ class Event extends Component
     }
     public function render()
     {
-        if (!($this->agent === AGENT_INFO['slug'])) {
+        if (!($this->agent === getAgentSlug())) {
             abort(404);
         }
         $option = AgentOption::where('slug', $this->type)->first();

@@ -1,5 +1,6 @@
 <?php
 use Carbon\Carbon;
+use SoulDoit\SetEnv\Facades\Env;
 function getTimezoneDropdown()
 {
     $timezones = [];
@@ -44,4 +45,12 @@ if (!function_exists('getTimezoneFromOffset')) {
 
         return null; // not found
     }
+}
+function getAgentName()
+{
+    return Env::get('AGENT_NAME');
+}
+function getAgentSlug()
+{
+    return Env::get('AGENT_SLUG');
 }
