@@ -210,7 +210,9 @@
                 $('#selectedTimeContainer').hide();
                 $('#timeSlotsContainer').show();
                 $('.calender-main').addClass('is-date');
-                @this.set('date',moment(selectedDate).format("YYYY-MM-DD"))
+                @this.set('date',moment(selectedDate).format("YYYY-MM-DD"));
+                $(".calender-main.is-date").animate({ scrollTop: $(document).height() }, "slow");
+                console.log('as')
             }
         });
         $('#prevMonth').on('click', function() {
