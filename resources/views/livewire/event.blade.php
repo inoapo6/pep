@@ -95,3 +95,10 @@
         </div>
     </div>
 </div>
+@script
+<script>
+    $(document).ready(function (){
+        $(".calender-main.is-date").animate({ scrollTop: $(document).height() }, "slow");
+    })
+</script>
+@endscript
