@@ -328,7 +328,9 @@
     </div>
 </div>
 @push('script')
-    <script src="//code.jivosite.com/widget/43OCzBypnt" async></script>
+    @if(env('JIVO_CHAT_ID'))
+        <script src="//code.jivosite.com/widget/{{env('JIVO_CHAT_ID')}}" async></script>
+    @endif
 @endpush
 
 @script
