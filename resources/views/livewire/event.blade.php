@@ -95,11 +95,4 @@
         </div>
     </div>
 </div>
-@script
-<script>
-    $(document).ready(function (){
-        console.log('load')
-        $(".event-main.calender-main").animate({ scrollTop: $(document).height() }, "slow");
-    })
-</script>
-@endscript
+
