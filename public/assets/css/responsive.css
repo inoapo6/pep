@@ -118,6 +118,12 @@
     .home-box{
         margin-top: 0;
     }
+    .invitee.right-panel p{
+        margin: 0;
+    }
+    .facebook__button button{
+        margin-top: 10px;
+    }
     .home-box .card{
         height: 100vh;
     }

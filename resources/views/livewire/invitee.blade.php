@@ -112,7 +112,7 @@
                     </div>
                 </div>
             </div>
-            <div class="right-panel">
+            <div class="right-panel invitee">
                 @if($webStatus)
                     <div class="mb-2">
                         <img style="max-width: 100px;max-height: 100px" src="{{asset('assets/images/x.png')}}" alt="">
