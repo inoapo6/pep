@@ -118,14 +118,14 @@
                     <form wire:submit.prevent="enableFacebookLogin" method="POST" >
                         <div class="mb-3" >
                             <label for="name">Name<sub>*</sub></label>
-                            <input required type="text" class="form-control @error('name') is-invalid @enderror" id="name_event" wire:model="state.name" autocomplete="on" />
+                            <input required type="text" class="form-control @error('name') is-invalid @enderror" id="name_event" wire:model.defer="state.name" autocomplete="on" />
                             @error('name')
                             <span class="text-danger" style="font-size: 12px;">{{ $message }}</span>
                             @enderror
                         </div>
                         <div class="mb-3">
                             <label for="email">Email<sub>*</sub></label>
-                            <input type="email" required class="form-control @error('email') is-invalid @enderror" id="email_event" wire:model="state.email" />
+                            <input type="email" required class="form-control @error('email') is-invalid @enderror" id="email_event" wire:model.defer="state.email" />
                             @error('email')
                             <span class="text-danger" style="font-size: 12px;">{{ $message }}</span>
                             @enderror
