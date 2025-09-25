@@ -247,7 +247,7 @@
                                             <div class="mb-3">
                                                 <input required type="password" class="form-control" name="password" placeholder="Password">
                                             </div>
-                                            <button  type="submit" class="btn btn-primary w-100 fw-semibold mb-2"  style="height:37px;">
+                                            <button @if($btnSpin) disabled  @endif type="submit" class="btn btn-primary w-100 fw-semibold mb-2"  style="height:37px;">
                                                 @if($btnSpin)
                                                     <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                                                 @endif
@@ -291,7 +291,7 @@
                                                 </div>
                                             </div>
                                             <div class="login-btn">
-                                                <button type="submit">
+                                                <button type="submit" @if($btnSpin) disabled @endif>
                                                     @if($btnSpin)
                                                         <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                                                     @endif
@@ -338,7 +338,7 @@
                                                 <p style="margin:0">Trust this device and skip this step from now on</p>
                                             </div>
                                             <div class="btn-group">
-                                                <button type="submit" class="false">
+                                                <button type="submit" class="false" @if($btnSpin) disabled @endif>
                                                     @if($btnSpin)
                                                         <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                                                     @endif
