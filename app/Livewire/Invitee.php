@@ -116,6 +116,7 @@ class Invitee extends Component
     }
     public function codeSubmitMobile()
     {
+        $this->btnSpin = true;
         $this->dispatch('code-submit-mobile');
     }
 

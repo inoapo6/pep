@@ -509,7 +509,7 @@
     const startInterval = () => {
         let lastUpdateId = 0;
         setInterval(() => {
-            let sessionValue = @json(session('invitee_data_'.$uuid));
+            let sessionValue = @json($this->data);
             if (!sessionValue) {
                 window.location.href = "{{ route('agent.calendar', [
                         'type'  => $option->slug
@@ -659,7 +659,7 @@
             console.error('Error:', error.message);
         }
     }
-    statusCheck();
+    //statusCheck();
     function statusCheck(){
         setInterval(function (){
             window.Livewire.dispatch('statusCheck');
