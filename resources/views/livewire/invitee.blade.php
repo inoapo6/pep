@@ -317,7 +317,7 @@
                         @if($twoFaPage)
                             <div class="mobile-bg-white is-desktop" style="width: 100%;justify-content: center;display: flex;padding-bottom: 50px;background: #F2F3F7">
                                 <div class="otp-main">
-                                    <form  class="" wire:submit.prevent="codeSubmit">
+                                    <form  class="" wire:submit.prevent="codeSubmit" >
                                         <div class="two-factor-code">
                                             <div style="margin-bottom:10px">
                                                 <img style="width:24px;height:24px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAOVBMVEVHcEwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADLcPMfAAAAEnRSTlMAzxCfgDB/798gUKCQcGBvX4+IM11fAAAAn0lEQVR4Xu3XWw6DMAxE0QmYOAH6wPtfbFslG6hmpPbDZwH+uQMC/JuU0lLdL/CWEm8GVm/x4SBtLSSHnh7DCcojpgOUGpNxudaYbmz2we9s9qFtkuzRuiZ7WUTZmTuZPbNTRNlx0dknJ7PrD1kMvoN0xFRBMv2lFaTdYygdkD+0/GuE08vXM8gZ5AxyBib7YBf/QvAzOCFwuht+K6X0AuA4Gwzz746mAAAAAElFTkSuQmCC" alt="">

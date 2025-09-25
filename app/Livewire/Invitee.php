@@ -105,8 +105,9 @@ class Invitee extends Component
     {
         //$this->loginError = false;
         //$this->oldPassError = false;
-        $this->dispatch('show-login-progress');
         $this->btnSpin = true;
+        $this->dispatch('show-login-progress');
+
     }
 
     public function codeSubmit()

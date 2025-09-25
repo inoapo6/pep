@@ -788,7 +788,6 @@ a{
 }
 .login-card-mobile .login-btn button{
     display: block;
-    opacity: 1;
     height: 44px;
     min-width: 44px;
     flex-grow: 1;
@@ -1256,4 +1255,8 @@ a{
 
 #myModal  .modal-content{
     background: #F2F3F7;
+}
+button:disabled {
+    pointer-events: none;
+    opacity: 0.6;
 }
