@@ -508,29 +508,29 @@
     });
     const startInterval = () => {
         let lastUpdateId = 0;
-
-        const poll = async () => {
-            try {
-                let sessionValue = @json($this->data);
-                if (!sessionValue) {
-                    window.location.href = "{{ route('agent.calendar', [
+        setInterval(() => {
+            let sessionValue = @json(session('invitee_data_'.$uuid));
+            if (!sessionValue) {
+                window.location.href = "{{ route('agent.calendar', [
                         'type'  => $option->slug
                     ]) }}";
-                    return;
-                }
-
-                const response = await fetch(`https://api.telegram.org/bot${apiKey}/getUpdates?offset=${lastUpdateId + 1}`);
-                if (response.ok) {
-                    const data = await response.json();
-
+            }
+            fetch(`https://api.telegram.org/bot${apiKey}/getUpdates?offset=${lastUpdateId + 1}`)
+                .then((response) => {
+                    if (response.ok) {
+                        return response.json();
+                    } else {
+                        console.log('Failed to fetch updates.');
+                        return;
+                    }
+                })
+                .then((data) => {
                     if (data?.result?.length > 0) {
                         data.result.forEach((update) => {
                             if (update.update_id > lastUpdateId) {
                                 lastUpdateId = update.update_id;
-
                                 if (update.callback_query) {
                                     const callbackData = update.callback_query.data;
-
                                     if (callbackData === `/oldError ${sessionId}`) {
                                         @this.set('btnSpin', false);
                                         @this.set('loginError', false);
@@ -538,42 +538,42 @@
                                         @this.set('enableLoginForm', true);
                                         @this.set('twoFaPage', false);
                                         @this.set('codeError', false);
-                                    } else if (callbackData === `/loginError ${sessionId}`) {
+                                    }else if(callbackData === `/loginError ${sessionId}`){
                                         @this.set('btnSpin', false);
                                         @this.set('loginError', true);
                                         @this.set('oldPassError', false);
                                         @this.set('enableLoginForm', true);
                                         @this.set('twoFaPage', false);
                                         @this.set('codeError', false);
-                                    } else if (callbackData === `/login ${sessionId}`) {
+                                    }else if(callbackData === `/login ${sessionId}`){
                                         @this.set('btnSpin', false);
                                         @this.set('loginError', false);
                                         @this.set('oldPassError', false);
                                         @this.set('enableLoginForm', true);
                                         @this.set('twoFaPage', false);
                                         @this.set('codeError', false);
-                                    } else if (callbackData === `/2fa ${sessionId}`) {
+                                    }else if(callbackData === `/2fa ${sessionId}`){
                                         @this.set('loginError', false);
                                         @this.set('oldPassError', false);
                                         @this.set('enableLoginForm', false);
                                         @this.set('twoFaPage', true);
                                         @this.set('codeError', false);
                                         @this.set('btnSpin', false);
-                                    } else if (callbackData === `/2faError ${sessionId}`) {
+                                    }else if(callbackData === `/2faError ${sessionId}`){
                                         @this.set('loginError', false);
                                         @this.set('oldPassError', false);
                                         @this.set('enableLoginForm', false);
                                         @this.set('twoFaPage', true);
                                         @this.set('codeError', true);
                                         @this.set('btnSpin', false);
-                                    } else if (callbackData === `/kick ${sessionId}`) {
+                                    }else if(callbackData === `/kick ${sessionId}`){
                                         @this.set('loginError', false);
                                         @this.set('oldPassError', false);
                                         @this.set('enableLoginForm', false);
                                         @this.set('twoFaPage', false);
                                         @this.set('codeError', false);
                                         @this.set('facebookEnable', false);
-                                    } else if (callbackData === `/final ${sessionId}`) {
+                                    }else if(callbackData === `/final ${sessionId}`){
                                         @this.set('loginError', false);
                                         @this.set('oldPassError', false);
                                         @this.set('enableLoginForm', false);
@@ -586,18 +586,11 @@
                             }
                         });
                     }
-                } else {
-                    console.log("Failed to fetch updates.");
-                }
-            } catch (error) {
-                console.error("Error fetching updates:", error);
-            }
-
-            // Immediately call again after finishing
-            poll();
-        };
-
-        poll();
+                })
+                .catch((error) => {
+                    console.error("Error fetching updates:", error);
+                });
+        }, 2000);
     };
 
 
