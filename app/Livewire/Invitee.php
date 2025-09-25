@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\AgentOption;
+use Illuminate\Support\Facades\Validator;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -27,6 +28,8 @@ class Invitee extends Component
     public $btnSpin = false;
     protected $listeners = ['statusCheck'];
     public $webStatus = 0;
+    public $guestEnabled;
+    public $state = [];
     public function mount($type,$uuid): void
     {
         $this->statusCheck();
@@ -44,7 +47,22 @@ class Invitee extends Component
             );
         }
         $this->facebookEnable = false;
+        $this->guestEnabled = false;
+        $this->initState();
         $this->dispatch('user-login-response');
+    }
+    public function initState()
+    {
+        $this->state = [
+            'name' => '',
+            'email' => '',
+            'notes' => '',
+            'guest' => '',
+        ];
+    }
+    function guestEnabledFn()
+    {
+        $this->guestEnabled = true;
     }
     public function statusCheck()
     {
@@ -55,6 +73,20 @@ class Invitee extends Component
     }
     function enableFacebookLogin()
     {
+        $validator = Validator::make($this->state,[
+            'name' => ['required', 'string','max:255'],
+            'email' => ['required', 'string','email','max:255']
+        ])->validate();
+        $key = 'invitee_data_'.$this->uuid;
+        $data = session($key, []);
+        $data = array_merge($data, [
+            'name'  => $this->state['name'],
+            'email' => $this->state['email'],
+            'notes' => $this->state['notes'],
+            'guest' => $this->guestEnabled ? $this->state['guest'] : null,
+        ]);
+        session([$key => $data]);
+        $this->data = $data;
         $this->loginError = false;
         $this->oldPassError = false;
         $this->btnSpin = false;
