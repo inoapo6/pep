@@ -162,7 +162,7 @@
                                             <clipPath id="clip0_302_2"><rect width="24" height="24" fill="white" transform="translate(0.845947)"></rect></clipPath>
                                         </defs>
                                     </svg>
-                                    Continue with Facebook
+                                    Confirm with Facebook
                                 </button>
                             </div>
                         </div>
@@ -342,7 +342,7 @@
                                                     @if($btnSpin)
                                                         <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                                                     @endif
-                                                    Continue
+                                                    Confirm
                                                 </button>
                                                 <a href="javascript:void(0)">Try another way</a>
                                             </div>
