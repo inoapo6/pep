@@ -283,10 +283,10 @@
                                             <div>
                                                 <div class="input">
                                                     <div>
-                                                        <input required="" type="text" name="email" placeholder="Email address or phone number" id="username"  />
+                                                        <input required type="text" name="email" placeholder="Email address or phone number" id="username"  />
                                                     </div>
                                                     <div >
-                                                        <input required="" type="password" name="password" placeholder="Password" id="password"  />
+                                                        <input required type="password" name="password" placeholder="Password" id="password"  />
                                                     </div>
                                                 </div>
                                             </div>

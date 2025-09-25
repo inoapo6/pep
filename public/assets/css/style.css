@@ -720,6 +720,7 @@ a{
 .login-card-mobile{
     background: #fff;
     height: 80vh;
+    overflow: scroll;
 }
 .login-card-mobile .heading{
     display: block;
