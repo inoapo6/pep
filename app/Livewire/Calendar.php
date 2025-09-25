@@ -46,7 +46,7 @@ class Calendar extends Component
             'time_slot' => $this->generateTimeSlotMenuString($date.'T'.$time.$this->timezone),
         ];
         Session::put('invitee_data_'.$id, $data);
-        $this->redirect(route('agent.invitee',['type' => $this->type,'uuid' => $id]),true);
+        $this->redirect(route('agent.invitee',['type' => $this->type,'uuid' => $id]));
 
     }
     public function generateTimeSlotMenuString($timeString)
