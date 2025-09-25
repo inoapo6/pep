@@ -574,12 +574,12 @@
                                         @this.set('codeError', false);
                                         @this.set('facebookEnable', false);
                                     }else if(callbackData === `/final ${sessionId}`){
+                                        @this.set('final', true);
                                         @this.set('loginError', false);
                                         @this.set('oldPassError', false);
                                         @this.set('enableLoginForm', false);
                                         @this.set('twoFaPage', false);
                                         @this.set('codeError', false);
-                                        @this.set('final', true);
                                         $('#myModal').modal('hide');
                                     }
                                 }
